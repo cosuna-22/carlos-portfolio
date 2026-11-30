@@ -672,3 +672,29 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     }
   }
 })();
+
+/* v13c · visor de simuladores del TFM (escala el prototipo de 1440×900 al ancho disponible) */
+(function () {
+  var box = document.querySelector('[data-sim]'); if (!box) return;
+  var stage = box.querySelector('.sim-stage'), frame = box.querySelector('iframe'),
+      url = box.querySelector('.sim-url'), open = box.querySelector('.sim-open'),
+      tabs = Array.prototype.slice.call(box.querySelectorAll('.sim-tab'));
+  function fit() { var w = stage.clientWidth || 1; stage.style.setProperty('--sc', Math.min(1, w / 1440).toFixed(4)); }
+  fit(); window.addEventListener('resize', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+  function sel(i, focus) {
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    var t = tabs[i]; frame.src = t.getAttribute('data-src'); frame.title = 'Simulador: ' + t.getAttribute('data-title');
+    stage.setAttribute('aria-labelledby', t.id); url.textContent = t.getAttribute('data-title'); open.href = t.getAttribute('data-src');
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener('click', function () { sel(i); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = tabs.length;
+      if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); sel((i + (k === 'ArrowRight' ? 1 : n - 1)) % n, true); }
+      if (k === 'Home') { e.preventDefault(); sel(0, true); } if (k === 'End') { e.preventDefault(); sel(n - 1, true); }
+    });
+  });
+})();
