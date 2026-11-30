@@ -306,12 +306,12 @@ function buildT12(){
      msg:'Nadie copia datos a mano: el caso se crea solo y lo recoge el equipo de atención al cliente.'},
     {day:'≤ 2', unit:'DÍAS HÁBILES', pos:'LLAMADA', ico:'call', col:'sms', name:'Atención contacta', sub:'Llama o escribe a Mario y resuelve su duda.', from:'hq', to:'mario', actor:'Atención al cliente',
      stats:[['Plazo','Máximo 2 días hábiles'],['Canal','Llamada o mensaje'],['Si plantea irse','Primero, recordar'],['Después','Incentivo de retención']],
-     msg:'Si Mario plantea irse, le recuerdan primero las ventajas de <b>«Por ser de Embou»</b> que ya tiene y, si no bastan, se aplica el incentivo de retención que atención al cliente ya tiene fijado.'}
+     msg:'Si Mario plantea irse, le recuerdan primero las ventajas de <b>«Por ser de Embou»</b> que ya tiene y, si no bastan, se aplica un incentivo de retención.'}
   ];
   const nuevo = {day:'0', unit:'DÍA DEL FIN', pos:'CORREO + SMS', ico:'both', col:'bad', name:'Nuevo precio, sin sustos', sub:'El precio que pagará desde ahora, antes de la primera factura.', from:'hq', to:'mario', actor:'la plataforma de email + el CRM',
     stats:[['Rama','B'],['Correo','Plataforma de email'],['SMS','CRM'],['Cuándo','Antes de la factura']],
     msg:'Aunque la promoción no se renueve, Mario <b>no se entera por la factura</b>: conoce el nuevo precio antes de pagarlo.', x:.75};
-  const envia = {day:'Foto', unit:'RESPONDE AL CORREO', pos:'DOCUMENTO', ico:'doc', col:'doc', name:'Mario lo envía', sub:'Responde al correo con una foto del documento.', from:'mario', to:'hq', actor:'Administración',
+  const envia = {day:'Foto', unit:'RESPONDE AL CORREO', pos:'DOCUMENTO', ico:'doc', col:'doc', name:'Mario lo envía', sub:'Responde al correo con una foto del documento.', from:'mario', to:'hq', actor:'Equipo de Embou',
     stats:[['Rama','B'],['Acción','Envía una foto'],['Estado','Recibido, en revisión'],['Recordatorio','Se detiene']],
     msg:'Mientras el documento está <b>«Recibido, en revisión»</b>, el recordatorio de los 15 días no se envía.'};
   if (S.rama === 'A'){
@@ -329,9 +329,9 @@ function buildT12(){
     if (S.help === 'si') L.push(...help);
     if (S.doc === 'ok'){
       L.push(envia);
-      L.push({day:'Sí', unit:'AL VALIDAR', pos:'DECISIÓN', ico:'check', col:'ok', name:'¿Lo ha validado?', sub:'Administración revisa el documento y es correcto.', at:'hq', actor:'Administración',
-        stats:[['Campo','Estado de documentación'],['Lo marca','Administración'],['Estado','Validado'],['Siguiente','Promoción lista']],
-        msg:'Administración marca el campo del CRM como <b>«Validado»</b>, y eso dispara el siguiente mensaje.'});
+      L.push({day:'Sí', unit:'AL VALIDAR', pos:'DECISIÓN', ico:'check', col:'ok', name:'¿Lo ha validado?', sub:'El equipo de Embou revisa el documento y es correcto.', at:'hq', actor:'Equipo de Embou',
+        stats:[['Campo','Estado del documento'],['Lo marca','Equipo de Embou'],['Estado','Validado'],['Siguiente','Promoción lista']],
+        msg:'El equipo de Embou marca el documento como <b>«Validado»</b>, y eso dispara el siguiente mensaje.'});
       L.push({day:'OK', unit:'AL VALIDAR', pos:'CORREO + SMS', ico:'both', col:'ok', name:'Promoción lista', sub:'Aviso de que la promoción ya está renovada y hasta cuándo dura.', from:'hq', to:'mario', actor:'la plataforma de email + el CRM',
         stats:[['Rama','B'],['Correo','Plataforma de email'],['SMS','CRM'],['Resultado','Renovada']],
         msg:'Mario sabe que su promoción sigue y <b>hasta cuándo dura</b>, sin tener que llamar.'});
@@ -342,12 +342,12 @@ function buildT12(){
           msg:'Mario no ha enviado nada, así que <b>15 días antes</b> recibe un recordatorio.', x:.5});
       } else {
         L.push(envia);
-        L.push({day:'✕', unit:'REVISIÓN', pos:'CORREO', ico:'mail', col:'bad', name:'Incorrecto o incompleto', sub:'Ilegible, caducado o no corresponde: correo con el motivo y cómo reenviarlo.', from:'hq', to:'mario', actor:'Administración + la plataforma de email',
+        L.push({day:'✕', unit:'REVISIÓN', pos:'CORREO', ico:'mail', col:'bad', name:'Incorrecto o incompleto', sub:'Ilegible, caducado o no corresponde: correo con el motivo y cómo reenviarlo.', from:'hq', to:'mario', actor:'Equipo de Embou + plataforma de email',
           stats:[['Estado','Incorrecto o incompleto'],['Canal','Correo'],['Incluye','Motivo y cómo reenviarlo'],['Si sigue así','Nuevo precio']],
           msg:'Mario sabe <b>qué falla</b> y cómo arreglarlo. Si el último día sigue igual, recibe el aviso de nuevo precio.'});
       }
-      L.push({day:'No', unit:'EL ÚLTIMO DÍA', pos:'DECISIÓN', ico:'q', col:'q', name:'¿Lo ha validado?', sub: S.doc === 'no' ? 'El documento sigue pendiente de recepción.' : 'El documento sigue siendo incorrecto.', at:'hq', actor:'Administración',
-        stats:[['Campo','Estado de documentación'],['Lo marca','Administración'],['Estado', S.doc === 'no' ? 'Pendiente' : 'Incorrecto'],['Siguiente','Nuevo precio']],
+      L.push({day:'No', unit:'EL ÚLTIMO DÍA', pos:'DECISIÓN', ico:'q', col:'q', name:'¿Lo ha validado?', sub: S.doc === 'no' ? 'El documento sigue pendiente de recepción.' : 'El documento sigue siendo incorrecto.', at:'hq', actor:'Equipo de Embou',
+        stats:[['Campo','Estado del documento'],['Lo marca','Equipo de Embou'],['Estado', S.doc === 'no' ? 'Pendiente' : 'Incorrecto'],['Siguiente','Nuevo precio']],
         msg:'El último día, cualquier estado distinto de <b>«Validado»</b> lleva al aviso de nuevo precio.'});
       L.push(nuevo);
     }
