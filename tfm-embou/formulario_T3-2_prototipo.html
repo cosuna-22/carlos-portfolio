@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario T3.2 · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFE100;--k:#141414;--g:#5f5f5a;--l:#e3e1d8;--bg:#f4f3ee;--w:#fff;--ok:#2f7a35;--okb:#e8f3e8;--err:#b3261e;--errb:#fdecea;--wa:#25d366;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--k);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.disc{background:var(--y);font-size:12.5px;font-weight:600;padding:7px 16px;text-align:center;line-height:1.35}
+.disc b{font-weight:900}
+.hdr{background:var(--k);color:#fff;height:64px;display:flex;align-items:center;gap:22px;padding:0 max(16px,calc((100vw - 1180px)/2))}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.6px;color:var(--y)}.logo b{color:#fff;font-weight:800}
+.hdr nav{display:flex;gap:20px;font-size:14px;font-weight:600;color:#cfcdc4}
+.hdr .sp{flex:1}
+.hdr .help{font-size:13.5px;font-weight:700;display:flex;gap:14px;align-items:center}
+.hdr .help span{color:#cfcdc4;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 16px 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.crumbs{font-size:13px;color:var(--g)}
+.crumbs b{color:var(--k)}
+h1{font-size:clamp(26px,3.2vw,38px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 0;font-weight:900}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{border:1.5px solid var(--k);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tbtn.on{background:var(--k);color:var(--y)}
+.tbtn .sw{width:30px;height:18px;border-radius:9px;background:#d4d1c6;position:relative;transition:background .25s}
+.tbtn .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.tbtn.on .sw{background:var(--y)}.tbtn.on .sw::after{transform:translateX(12px);background:var(--k)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+
+/* Stepper */
+.stepper{display:flex;gap:0;margin-bottom:16px;background:#fff;border-radius:16px;padding:6px;border:1.5px solid var(--l)}
+.stepper button{flex:1;border:0;background:transparent;border-radius:12px;padding:10px 8px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--g);text-align:left;transition:background .3s}
+.stepper button i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--l);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;transition:all .3s var(--ease)}
+.stepper button small{display:block;font-weight:500;font-size:11.5px;color:var(--g)}
+.stepper button.on{background:var(--bg);color:var(--k)}
+.stepper button.on i{border-color:var(--k);background:var(--y)}
+.stepper button.dn{color:var(--k)}
+.stepper button.dn i{border-color:var(--ok);background:var(--ok);color:#fff}
+.stepper button:disabled{cursor:default}
+.bar{height:4px;background:var(--l);border-radius:2px;margin:-8px 6px 16px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--k);width:0;transition:width .6s var(--ease)}
+
+/* Tarjeta del formulario */
+.card{background:#fff;border:1.5px solid var(--l);border-radius:22px;padding:28px clamp(18px,3vw,34px) 30px;position:relative;view-transition-name:formcard}
+::view-transition-old(formcard){animation:o .25s var(--ease) both}
+::view-transition-new(formcard){animation:n .38s var(--ease) both}
+html.back ::view-transition-old(formcard){animation:ob .25s var(--ease) both}
+html.back ::view-transition-new(formcard){animation:nb .38s var(--ease) both}
+@keyframes o{to{opacity:0;transform:translateX(-30px)}}@keyframes n{from{opacity:0;transform:translateX(40px)}}
+@keyframes ob{to{opacity:0;transform:translateX(30px)}}@keyframes nb{from{opacity:0;transform:translateX(-40px)}}
+.h2{font-size:23px;font-weight:900;letter-spacing:-.015em;margin:0 0 4px}
+.intro{font-size:14px;color:var(--g);margin:0 0 18px;line-height:1.5}
+.fs{border:0;padding:0;margin:0 0 6px}
+.fs legend{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--g);margin:18px 0 4px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{position:relative;margin-top:12px}
+.lbl{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.lbl small{font-weight:500;color:var(--g)}
+.inp{width:100%;border:1.5px solid #bdbab0;border-radius:12px;padding:12px 13px;font-size:16px;background:#fff;transition:border-color .2s,box-shadow .2s;appearance:none}
+.inp:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px rgba(255,225,0,.6)}
+.inp.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.inp.good{border-color:var(--ok);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%232f7a35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--k) 50%),linear-gradient(135deg,var(--k) 50%,transparent 50%);background-position:calc(100% - 19px) 52%,calc(100% - 13px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.hint{font-size:12.3px;color:var(--g);margin-top:5px;line-height:1.4}
+.errm{font-size:12.8px;color:var(--err);font-weight:600;margin-top:6px;display:none;line-height:1.4;align-items:flex-start;gap:6px}
+.errm::before{content:"!";flex:none;width:16px;height:16px;border-radius:50%;background:var(--err);color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.errm.v{display:flex;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+.sugg{font-size:12.8px;margin-top:6px;display:none}
+.sugg.v{display:block;animation:fi .3s var(--ease)}
+.sugg button{border:0;background:#fffbe0;border-radius:6px;padding:2px 6px;font-weight:800;text-decoration:underline}
+@keyframes fi{from{opacity:0;transform:translateY(-4px)}}
+.chk{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;margin-top:14px;cursor:pointer;position:relative}
+.chk input{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--k);border-radius:7px;margin:0;display:grid;place-content:center;background:#fff;transition:background .2s}
+.chk input::after{content:"";width:12px;height:6px;border-left:3px solid var(--k);border-bottom:3px solid var(--k);transform:rotate(-45deg) scale(0);transition:transform .2s var(--ease);margin-top:-3px}
+.chk input:checked{background:var(--y)}
+.chk input:checked::after{transform:rotate(-45deg) scale(1)}
+.chk small{color:var(--g)}
+.chk u{font-weight:600}
+.addr{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid #b9dcb9;background:var(--okb);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700}
+.addr small{display:block;font-weight:500;color:var(--ok);font-size:12.5px;margin-top:2px}
+.lnk{border:0;background:none;padding:0;font-size:13px;text-decoration:underline;font-weight:600;color:var(--k)}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1.5px solid var(--l);border-radius:14px;padding:13px 14px;margin-top:16px;width:100%;background:#fff;text-align:left;transition:border-color .25s,background .25s}
+.tog.on{border-color:var(--k);background:#fffbe0}
+.tog b{font-weight:800;font-size:15px}
+.tog small{display:block;color:var(--g);font-size:12.5px;margin-top:2px}
+.tg{flex:none;width:46px;height:28px;border-radius:14px;background:#d4d1c6;position:relative;transition:background .25s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.tog.on .tg{background:var(--k)}.tog.on .tg::after{transform:translateX(18px);background:var(--y)}
+.collapse{overflow:hidden;max-height:0;transition:max-height .45s var(--ease)}
+.collapse.v{max-height:420px}
+.acts{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;background:var(--y);border-radius:26px;font-weight:800;font-size:16px;padding:14px 28px;transition:transform .15s,filter .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{filter:brightness(.97)}.btn:active{transform:scale(.98)}
+.btn.ol{background:#fff;border:1.5px solid var(--k)}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn .spin{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.acts .note{font-size:12.5px;color:var(--g)}
+.errsum{border:2px solid var(--err);background:var(--errb);border-radius:14px;padding:13px 16px;margin-bottom:16px;display:none}
+.errsum.v{display:block;animation:fi .3s var(--ease)}
+.errsum b{font-size:14.5px;color:var(--err)}
+.errsum ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.errsum a{color:var(--err);font-weight:600}
+.rev{border:1.5px solid var(--l);border-radius:16px;overflow:hidden;font-size:14.5px;margin-top:6px}
+.rev .hd{display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:10px 14px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
+.rev .r{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-top:1px solid var(--l)}
+.rev .r span:first-child{color:var(--g)}
+.rev .r span:last-child{font-weight:700;text-align:right}
+.rev .r small{display:block;font-weight:500;color:var(--g);font-size:12.3px}
+.revs{display:flex;flex-direction:column;gap:12px}
+.totbox{background:var(--k);color:#fff;border-radius:16px;padding:16px 18px;margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.totbox .n{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.totbox .n small{font-size:14px}
+.totbox p{margin:0;font-size:13px;color:#d6d4cc;line-height:1.45;text-align:right}
+.totbox p b{color:var(--y)}
+.ph{display:inline-block;background:#efe9c4;border:1px dashed #b9ab45;border-radius:5px;padding:0 4px;font-size:.92em;font-weight:700;white-space:nowrap;color:var(--k)}
+
+/* Lateral */
+.side{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px}
+.sum{background:#fff;border:1.5px solid var(--l);border-radius:22px;padding:20px}
+.sum h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--g);margin:0 0 10px}
+.sum .tn{font-weight:900;font-size:17px;line-height:1.25}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--l)}
+.sum .ln span:last-child{font-weight:700;white-space:nowrap}
+.sum .tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}
+.sum .tot b{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.sum .tot small{font-size:12px;color:var(--g);text-align:right;line-height:1.35}
+.sum .cond{font-size:12.8px;font-weight:700;background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.4}
+.sum .addr2{font-size:13px;margin-top:10px;color:var(--g)}
+.sum .addr2 b{color:var(--k)}
+.helpbox{background:#fff;border:1.5px solid var(--l);border-radius:22px;padding:16px 18px;font-size:14px}
+.helpbox b{display:block;margin-bottom:8px}
+.helpbox .hb{display:flex;gap:8px}
+.helpbox button{flex:1;border:1.5px solid var(--k);background:#fff;border-radius:20px;padding:9px 6px;font-weight:800;font-size:13px}
+.helpbox button.w{background:var(--wa);border-color:var(--wa);color:#fff}
+.notes{background:var(--k);color:#f4f3ee;border-radius:22px;padding:18px 18px 14px;display:none}
+.annot .notes{display:block;animation:fi .35s var(--ease)}
+.notes h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--y);margin:0 0 10px}
+.notes ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.notes li{display:flex;gap:10px;font-size:13.3px;line-height:1.45;color:#dcdad2;transition:background .2s;border-radius:8px;padding:3px}
+.notes li.hl{background:#2e2c14}
+.notes li i,.pin{flex:none;width:21px;height:21px;border-radius:50%;background:var(--y);color:var(--k);font-style:normal;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.notes li span small{display:block;color:#9e9c92;margin-top:2px}
+.pin{display:none;cursor:help;box-shadow:0 0 0 3px rgba(255,225,0,.35);animation:pp 2.4s infinite}
+@keyframes pp{50%{box-shadow:0 0 0 6px rgba(255,225,0,.15)}}
+.annot .pin{display:inline-flex}
+.log{background:#fff;border:1.5px solid var(--l);border-radius:22px;padding:14px 16px}
+.log summary{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--g);font-weight:800;cursor:pointer}
+.log ul{list-style:none;margin:10px 0 0;padding:0;font-family:ui-monospace,Menlo,monospace;font-size:11.6px;max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.log li{animation:li .5s var(--ease) both}
+.log li b{color:#7a5d00}
+.log li time{color:#999;margin-right:6px}
+@keyframes li{from{opacity:0;transform:translateY(-6px);background:#fff4b8}}
+
+/* Confirmación */
+.okdraw{width:92px;height:92px;display:block;margin:6px auto 10px}
+.okdraw circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:270;stroke-dashoffset:270;animation:dr .7s var(--ease) forwards}
+.okdraw path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:62;stroke-dashoffset:62;animation:dr .45s .55s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.done{text-align:center}
+.done .h2{font-size:28px}
+.tl{list-style:none;margin:20px auto 0;padding:0;max-width:520px;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--l)}
+.tl li{display:flex;gap:14px;padding:9px 0;font-size:15px;line-height:1.45;position:relative;animation:rise .5s var(--ease) both}
+.tl li:nth-child(1){animation-delay:.9s}.tl li:nth-child(2){animation-delay:1.05s}.tl li:nth-child(3){animation-delay:1.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.tl li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--y);font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.mail{max-width:560px;margin:22px auto 0;text-align:left;border:1.5px solid var(--l);border-radius:14px;background:#fcfcfa;font-size:14px;line-height:1.6;overflow:hidden;animation:rise .5s 1.4s var(--ease) both}
+.mail .mh{background:var(--bg);padding:10px 14px;font-size:12.5px;color:var(--g)}
+.mail .mb{padding:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--k);color:#fff;font-size:14px;padding:12px 16px;border-radius:12px;opacity:0;transition:all .35s var(--ease);pointer-events:none;z-index:50;max-width:min(92vw,520px);text-align:center}
+.toast.v{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr}
+  .side{position:static;order:-1}
+  .hdr nav{display:none}
+  .stepper button small{display:none}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr}
+  .hdr .help span{display:none}
+  .stepper button{flex-direction:column;gap:4px;text-align:center;font-size:12.5px}
+  .disc .dx{display:none}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<style>.red{display:inline-block;vertical-align:-.12em;width:3.2ch;height:1em;min-height:11px;border-radius:.22em;background:repeating-linear-gradient(135deg,#D9D8D0 0 5px,#C4C3BB 5px 9px);cursor:help}
+.red .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.disc .back{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;margin-left:6px}</style>
+</head>
+<body>
+<div class="disc" role="note"><b>Prototipo académico del TFM (ESIC)</b> · No es la web de Embou · No envía ni guarda ningún dato<span class="dx"> · Precios de la web de Embou (6–7 nov. 2026)</span> · <a class="back" href="../embou.html#simuladores" target="_top">← Volver al portfolio de Carlos Osuna</a></div>
+<header class="hdr">
+  <div class="logo" aria-label="Embou">e<b>mbou</b></div>
+  <nav aria-hidden="true"><span>Internet y móvil</span><span>Móvil</span><span>Televisión</span><span>Cobertura</span></nav>
+  <div class="sp"></div>
+  <div class="help"><span>¿Dudas?</span>976 363 800</div>
+</header>
+
+<div class="wrap" id="wrap">
+  <div class="top">
+    <div><div class="crumbs">Tarifas › Configurador › <b>Solicitud</b></div><h1>Solicita tu tarifa</h1></div>
+    <div class="tools">
+      <button class="tbtn" id="annotBtn" aria-pressed="false"><span class="sw"></span>Ver por qué es así</button>
+      <button class="tbtn" id="fillBtn">Rellenar con datos de prueba</button>
+    </div>
+  </div>
+  <div class="grid">
+    <main>
+      <div class="stepper" id="stepper" role="list"></div>
+      <div class="bar"><b id="barFill"></b></div>
+      <div class="errsum" id="errsum" role="alert" tabindex="-1"><b>Revisa estos datos para continuar:</b><ul id="errlist"></ul></div>
+      <div class="card" id="card"></div>
+    </main>
+    <aside class="side">
+      <div class="sum" id="sum"></div>
+      <div class="notes" id="notes" aria-live="polite"><h2>Por qué es así · requisitos de T3.2</h2><ol id="notesList"></ol></div>
+      <div class="helpbox"><b>¿Prefieres que te ayudemos?</b><div class="hb"><button class="w" data-a="wa">WhatsApp</button><button data-a="call">¿Te llamamos?</button></div></div>
+      <details class="log" open><summary>Medición · eventos GA4 (simulados)</summary><ul id="log"></ul></details>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PH = t => `<span class="ph" title="Dato que fija Embou">{${t}}</span>`;
+
+/* Tarifa que llega desde el configurador (ejemplo del documento, R6) */
+const TAR = {
+  name:'Fibra 300Mb y móvil 30GB', tech:'Fibra',
+  items:[{l:'Fibra 300Mb y móvil 30GB', v:29},{l:'1 línea de 10GB', v:2, promo:true, after:4},{l:'DAZN, Agile TV y Filmin', v:5}],
+  addr:{street:'Calle Coso, 10, 2º B', cp:'50004', city:'Zaragoza'}
+};
+const total = TAR.items.reduce((a, b) => a + b.v, 0);
+const after = TAR.items.reduce((a, b) => a + (b.after ?? b.v), 0);
+
+const S = {step:1, max:1, d:{name:'', email:'', tel:'', priv:false, com:false, ape:'', dni:'', porta:false, portTel:'', comp:'', sameHolder:true}, started:false, sent:false};
+const COMPANIES = ['Movistar','Vodafone','Orange','Yoigo','MásMóvil','DIGI','O2','Lowi','Pepephone','Simyo','Otra'];
+const DOMAINS = ['gmail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','yahoo.es','yahoo.com','icloud.com','telefonica.net'];
+
+/* Notas por paso: requisito y dato que lo justifica */
+const NOTES = {
+  1:[
+    ['1','Progreso con el nombre de cada paso y la tarifa siempre a la vista.','Hoy, al enviar, la página vuelve al inicio sin mensaje (auditoría).'],
+    ['2','Primer paso corto: solo nombre, correo y teléfono.','Hoy solo el <span class="red" title="Dato interno de Embou · no mostrable"><span class="sr">dato interno no mostrable</span></span> % completa el formulario actual. Si Laura se va aquí, ya puede recibir su tarifa (T3.3).'],
+    ['3','Autocompletado y teclado adecuado a cada campo; el teléfono se formatea solo.','Hoy los campos son de texto, sin tipo ni autocompletado (auditoría móvil).'],
+    ['4','Para qué se pide cada dato, debajo del campo.','Reduce la desconfianza al dar datos antes de contratar.'],
+    ['5','Dos casillas separadas y sin marcar: privacidad (obligatoria) y comunicaciones comerciales (opcional).','Art. 21.1 de la Ley 34/2002: Laura aún no es clienta, así que el consentimiento comercial debe ser expreso.']],
+  2:[
+    ['6','Solo lo que hace falta para el contrato.','Cada campo de más es una ocasión de abandono.'],
+    ['7','DNI o NIE validado en el momento, con la letra y un ejemplo.','Los errores se explican junto al campo (Ley 11/2023 de accesibilidad).'],
+    ['8','La dirección ya comprobada se rellena sola y no se vuelve a escribir.','En el recorrido actual la dirección se pide dos veces.'],
+    ['9','Conservar el número es un interruptor; la portabilidad la gestiona Embou.','La portabilidad en un día hábil hace el cambio sin fricción (Iberley, 2025).']],
+  3:[
+    ['10','Resumen con tecnología, desglose, permanencia y cargo por baja anticipada antes de enviar.','Art. 60 del RDL 1/2007: información del precio total y las condiciones antes de contratar.'],
+    ['11','Precio final y precio al acabar la promoción, al mismo tamaño.','Responde a la objeción de Laura: «¿Y si al acabar la promoción me suben el precio?».'],
+    ['12','Cada bloque se puede editar sin perder lo escrito.','Lo elegido se conserva en todos los pasos (reglas del recorrido).']],
+  4:[
+    ['13','Confirmación que explica qué pasa ahora y quién da el siguiente paso.','Sustituye a la vuelta al inicio sin mensaje.'],
+    ['14','Correo de resumen (R6) con los mismos datos que usarán la bienvenida (T2.1) y la renovación (T1.2).','La solicitud llega al CRM con el origen web y el identificador del clic (8.5).']],
+};
+
+/* Medición simulada */
+function track(n, p = {}){
+  const ul = $('#log'); const li = document.createElement('li');
+  li.innerHTML = `<time>${new Date().toTimeString().slice(0, 8)}</time><b>${esc(n)}</b> ${Object.entries(p).map(([k, v]) => `${k}: ${esc(v)}`).join(' · ')}`;
+  ul.prepend(li); while (ul.children.length > 40) ul.lastChild.remove();
+}
+
+/* Validaciones */
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const telDigits = v => v.replace(/\D/g, '');
+const telOk = v => /^[6789]\d{8}$/.test(telDigits(v));
+const fmtTel = v => { const d = telDigits(v).slice(0, 9); return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' '); };
+function dniCheck(v){
+  const L = 'TRWAGMYFPDXBNJZSQVHLCKE';
+  if (!v) return 'Escribe tu DNI o NIE. Ejemplo: 12345678Z';
+  let s = v.toUpperCase(); const nie = /^[XYZ]/.test(s);
+  if (nie) s = String('XYZ'.indexOf(s[0])) + s.slice(1);
+  if (/^\d{8}$/.test(s)) return 'Falta la letra del final. Ejemplo: 12345678Z';
+  if (!/^\d{8}[A-Z]$/.test(s)) return nie ? 'El NIE tiene una letra, siete números y otra letra. Ejemplo: X1234567L' : 'El DNI tiene ocho números y una letra. Ejemplo: 12345678Z';
+  return L[parseInt(s.slice(0, 8), 10) % 23] === s[8] ? true : 'La letra no corresponde a ese número. Revísalo.';
+}
+function lev(a, b){ const m = Array.from({length:a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; }
+function domainSuggest(v){
+  const at = v.lastIndexOf('@'); if (at < 1) return null;
+  const d = v.slice(at + 1).toLowerCase(); if (!d || DOMAINS.includes(d)) return null;
+  let best = null, bd = 3; for (const x of DOMAINS){ const k = lev(d, x); if (k < bd){ bd = k; best = x; } }
+  return best && bd > 0 ? v.slice(0, at + 1) + best : null;
+}
+
+/* Campos: id → [validador, mensaje] */
+const FIELDS = {
+  name:{step:1, label:'Nombre', test:v => v.trim().length >= 2, msg:'Escribe tu nombre.'},
+  email:{step:1, label:'Correo electrónico', test:emailOk, msg:'Revisa el correo. Ejemplo: laura@correo.es'},
+  tel:{step:1, label:'Teléfono', test:telOk, msg:'Escribe un teléfono de 9 cifras. Ejemplo: 612 345 678'},
+  priv:{step:1, label:'Política de privacidad', test:v => v === true, msg:'Para tramitar la solicitud necesitamos que aceptes la política de privacidad.'},
+  ape:{step:2, label:'Apellidos', test:v => v.trim().length >= 2, msg:'Escribe tus apellidos.'},
+  dni:{step:2, label:'DNI o NIE', test:v => dniCheck(v) === true, msg:null},
+  portTel:{step:2, label:'Número que quieres conservar', test:telOk, msg:'Escribe el número de 9 cifras que quieres conservar.', when:() => S.d.porta},
+  comp:{step:2, label:'Compañía actual', test:v => !!v, msg:'Elige tu compañía actual.', when:() => S.d.porta},
+};
+function fieldMsg(id){ return id === 'dni' ? dniCheck(S.d.dni) : FIELDS[id].msg; }
+function refreshSummary(){
+  const es = $('#errsum'); if (!es.classList.contains('v')) return;
+  const bad = Object.entries(FIELDS).filter(([id, f]) => f.step === S.step && (!f.when || f.when()) && !f.test(S.d[id])).map(([id]) => id);
+  if (!bad.length){ es.classList.remove('v'); return; }
+  $('#errlist').innerHTML = bad.map(id => `<li><a href="#${id}" data-focus="${id}">${esc(FIELDS[id].label)}: ${esc(fieldMsg(id))}</a></li>`).join('');
+}
+function setErr(id, on){
+  setTimeout(refreshSummary, 0);
+  const e = $('#e-' + id), i = $('#' + id);
+  if (e){ if (on) e.querySelector('span').textContent = fieldMsg(id); e.classList.toggle('v', on); }
+  if (i){ i.classList.toggle('bad', on); i.setAttribute('aria-invalid', on); if (i.classList.contains('inp')) i.classList.toggle('good', !on && FIELDS[id].test(S.d[id])); }
+}
+const errEl = id => `<div class="errm" id="e-${id}" aria-live="polite"><span>${esc(FIELDS[id].msg || '')}</span></div>`;
+const pin = n => `<span class="pin" data-n="${n}" tabindex="0" aria-label="Nota ${n}">${n}</span>`;
+
+/* ---------- Pasos ---------- */
+const STEPS = [['Contacto','Cómo te contactamos'],['Tus datos','Para el contrato'],['Resumen','Revisa y envía']];
+function renderStepper(){
+  $('#stepper').innerHTML = STEPS.map(([t, s], i) => { const n = i + 1; const st = S.step === 4 ? 'dn' : n === S.step ? 'on' : n < S.step || n <= S.max - 1 ? 'dn' : '';
+    return `<button role="listitem" data-go="${n}" class="${st}" ${n > S.max || S.step === 4 ? 'disabled' : ''} aria-current="${n === S.step ? 'step' : 'false'}"><i>${st === 'dn' ? '✓' : n}</i><span>${t}<small>${s}</small></span></button>`; }).join('') ;
+  $('#barFill').style.width = (S.step === 4 ? 100 : (S.step - 1) * 33.3 + 16) + '%';
+}
+function step1(){
+  const d = S.d;
+  return `<h2 class="h2">¿Cómo te contactamos? ${pin(1)}</h2>
+  <p class="intro">Paso 1 de 3. Con esto ya podemos enviarte el resumen de tu tarifa. ${pin(2)}</p>
+  <div class="row">
+    <div class="f"><label class="lbl" for="name">Nombre ${pin(3)}</label><input class="inp" id="name" autocomplete="given-name" value="${esc(d.name)}" placeholder="Laura">${errEl('name')}</div>
+    <div class="f"><label class="lbl" for="tel">Teléfono</label><input class="inp" id="tel" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(d.tel)}" placeholder="612 345 678" maxlength="11"><div class="hint">Para llamarte y fijar la instalación ${pin(4)}</div>${errEl('tel')}</div>
+  </div>
+  <div class="f"><label class="lbl" for="email">Correo electrónico</label><input class="inp" id="email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}" placeholder="laura@correo.es"><div class="hint">Para enviarte el resumen de tu tarifa y su precio final</div><div class="sugg" id="sg-email"></div>${errEl('email')}</div>
+  <fieldset class="fs"><legend>Tus datos y tu privacidad ${pin(5)}</legend>
+    <label class="chk"><input type="checkbox" id="priv" ${d.priv ? 'checked' : ''}><span>He leído y acepto la <u>política de privacidad</u> para tramitar esta solicitud <small>(obligatoria)</small></span></label>${errEl('priv')}
+    <label class="chk"><input type="checkbox" id="com" ${d.com ? 'checked' : ''}><span>Quiero recibir ofertas y novedades de Embou <small>(opcional; puedes darte de baja cuando quieras)</small></span></label>
+  </fieldset>
+  <div class="acts"><button class="btn" data-a="next">Continuar a tus datos →</button><span class="note">Tarda menos de un minuto</span></div>`;
+}
+function step2(){
+  const d = S.d;
+  return `<h2 class="h2">Tus datos para el contrato ${pin(6)}</h2>
+  <p class="intro">Paso 2 de 3. Solo lo que necesitamos para el contrato.</p>
+  <div class="row">
+    <div class="f"><label class="lbl" for="ape">Apellidos</label><input class="inp" id="ape" autocomplete="family-name" value="${esc(d.ape)}" placeholder="Gil Martín">${errEl('ape')}</div>
+    <div class="f"><label class="lbl" for="dni">DNI o NIE ${pin(7)}</label><input class="inp" id="dni" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" value="${esc(d.dni)}" placeholder="12345678Z"><div class="hint">Dato de prueba válido: 12345678Z</div>${errEl('dni')}</div>
+  </div>
+  <div class="f"><span class="lbl">Dirección de instalación ${pin(8)}</span>
+    <div class="addr"><span>✓ ${esc(TAR.addr.street)} · ${TAR.addr.cp} ${TAR.addr.city}<small>La que ya comprobaste: llega fibra</small></span><button class="lnk" data-a="chgAddr">Cambiar</button></div></div>
+  <button class="tog ${d.porta ? 'on' : ''}" data-a="porta" role="switch" aria-checked="${d.porta}" aria-controls="portaBox"><span><b>Quiero conservar mi número de móvil ${pin(9)}</b><small>El cambio de compañía lo gestiona Embou, sin que tengas que llamar a nadie</small></span><span class="tg"></span></button>
+  <div class="collapse ${d.porta ? 'v' : ''}" id="portaBox"><div class="row">
+    <div class="f"><label class="lbl" for="portTel">Número que quieres conservar</label><input class="inp" id="portTel" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(d.portTel)}" placeholder="6__ ___ ___" maxlength="11" ${d.porta ? '' : 'tabindex="-1"'}>${errEl('portTel')}</div>
+    <div class="f"><label class="lbl" for="comp">Compañía actual</label><select class="inp" id="comp" ${d.porta ? '' : 'tabindex="-1"'}><option value="">Elige tu compañía</option>${COMPANIES.map(c => `<option ${d.comp === c ? 'selected' : ''}>${c}</option>`).join('')}</select>${errEl('comp')}</div>
+  </div>
+  <label class="chk"><input type="checkbox" id="sameHolder" ${d.sameHolder ? 'checked' : ''}><span>La línea está a mi nombre <small>(si no, te pediremos los datos del titular en la llamada)</small></span></label></div>
+  <div class="acts"><button class="btn" data-a="next">Revisar mi solicitud →</button><button class="btn ol" data-a="prev">Atrás</button></div>`;
+}
+function step3(){
+  const d = S.d;
+  return `<h2 class="h2">Revisa tu solicitud ${pin(10)}</h2>
+  <p class="intro">Paso 3 de 3. Todo lo que vas a pagar y lo que te compromete, antes de enviar.</p>
+  <div class="revs">
+    <div class="rev"><div class="hd">Tu tarifa <button class="lnk" data-a="toast-cfg">Cambiar</button></div>
+      ${TAR.items.map(it => `<div class="r"><span>${esc(it.l)}${it.promo ? `<small>${PH('N')} meses; después, ${fmt(it.after)} €</small>` : ''}</span><span>${fmt(it.v)} €</span></div>`).join('')}
+      <div class="r"><span>Tecnología</span><span>${TAR.tech} · ${esc(TAR.addr.street)}</span></div>
+      <div class="r"><span>Instalación y router</span><span>Incluidos</span></div>
+      <div class="r"><span>Permanencia</span><span>12 meses</span></div>
+      <div class="r"><span>Si te das de baja antes</span><span>Cargo de instalación<small>(181,50 € la completa)</small></span></div></div>
+    <div class="rev"><div class="hd">Tus datos <button class="lnk" data-go="1">Editar ${pin(12)}</button></div>
+      <div class="r"><span>Nombre</span><span>${esc(d.name)} ${esc(d.ape)}</span></div>
+      <div class="r"><span>Correo</span><span>${esc(d.email)}</span></div>
+      <div class="r"><span>Teléfono</span><span>${esc(d.tel)}</span></div>
+      <div class="r"><span>DNI o NIE</span><span>${esc(d.dni.replace(/^(.{3}).*(.{2})$/, '$1•••$2'))}</span></div>
+      <div class="r"><span>Comunicaciones comerciales</span><span>${d.com ? 'Sí' : 'No'}</span></div></div>
+    <div class="rev"><div class="hd">Instalación y número <button class="lnk" data-go="2">Editar</button></div>
+      <div class="r"><span>Dirección</span><span>${esc(TAR.addr.street)} · ${TAR.addr.cp} ${TAR.addr.city}</span></div>
+      <div class="r"><span>Conservar número</span><span>${d.porta ? `${esc(d.portTel)} · desde ${esc(d.comp)}` : 'No, número nuevo'}</span></div></div>
+  </div>
+  <div class="totbox"><div><div style="font-size:12px;color:#bdbbb2;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Precio final ${pin(11)}</div><div class="n">${fmt(total)} <small>€/mes</small></div></div>
+    <p>IVA incluido · permanencia 12 meses<br><b>${fmt(after)} €/mes al acabar la promoción</b>; te avisaremos antes</p></div>
+  <div class="acts"><button class="btn" data-a="send" id="sendBtn">Enviar solicitud</button><button class="btn ol" data-a="prev">Atrás</button><span class="note">Después te llamamos para fijar el día de la instalación. Prototipo: no se envía ningún dato.</span></div>`;
+}
+function step4(){
+  const d = S.d;
+  return `<div class="done">
+    <svg class="okdraw" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="42"/><path d="M28 47 l12 12 l25 -26"/></svg>
+    <h2 class="h2">Solicitud enviada, ${esc(d.name || 'Laura')} ${pin(13)}</h2>
+    <p class="intro" style="margin:6px 0 0">Te hemos enviado el resumen a <b style="color:var(--k)">${esc(d.email)}</b>. Número de solicitud: <b style="color:var(--k)">WEB-${String(Math.floor(Math.random() * 90000) + 10000)}</b> <small>(simulado)</small></p>
+    <ol class="tl">
+      <li><i>1</i><span><b>Te llamamos ${PH('en el plazo que fije Embou')}</b> al ${esc(d.tel)} para confirmar tus datos y fijar el día de la instalación.</span></li>
+      <li><i>2</i><span>Un técnico instala la fibra en ${esc(TAR.addr.street)} y deja el router funcionando.</span></li>
+      <li><i>3</i><span>${d.porta ? `Pedimos a ${esc(d.comp)} el cambio de tu número; no tienes que llamarles.` : 'Recibes tu nueva línea móvil y empieza tu bienvenida.'}</span></li>
+    </ol>
+    <div class="mail"><div class="mh">De: Embou · Para: ${esc(d.email)} · Asunto: Hemos recibido tu solicitud ${pin(14)}</div>
+      <div class="mb">Hola, ${esc(d.name || 'Laura')}: hemos recibido tu solicitud. Vas a pagar <b>${fmt(total)} €/mes, IVA incluido</b>: Fibra 300Mb y móvil 30GB (29,00 €), una línea de 10GB (2,00 € durante ${PH('N')} meses; después, 4,00 €) y DAZN, Agile TV y Filmin (5,00 €). Al acabar la promoción pasarás a <b>${fmt(after)} €/mes</b>, y te avisaremos antes. Permanencia de 12 meses; instalación y router incluidos. Te llamamos ${PH('plazo')} para fijar la instalación. ¿Dudas? Escríbenos por WhatsApp o llama al 976 363 800.</div></div>
+    <div class="acts" style="justify-content:center"><button class="btn ol" data-a="restart">Volver a empezar el prototipo</button></div>
+  </div>`;
+}
+function renderSum(){
+  $('#sum').innerHTML = `<h2>Tu tarifa</h2><div class="tn">${TAR.name}<br><span style="font-weight:600;font-size:14px;color:var(--g)">+ 1 línea + DAZN, Agile TV y Filmin</span></div>
+    <div style="margin-top:10px">${TAR.items.map(it => `<div class="ln"><span>${esc(it.l)}${it.promo ? ` · ${PH('N')} meses` : ''}</span><span>${fmt(it.v)} €</span></div>`).join('')}</div>
+    <div class="tot"><b>${fmt(total)} €<span style="font-size:14px">/mes</span></b><small>IVA incluido<br><strong style="color:var(--k)">${fmt(after)} € al acabar la promoción</strong></small></div>
+    <div class="cond">Permanencia 12 meses · Instalación y router incluidos</div>
+    <div class="addr2">📍 <b>${esc(TAR.addr.street)}</b> · ${TAR.addr.cp} ${TAR.addr.city} · llega fibra</div>`;
+}
+function renderNotes(){
+  $('#notesList').innerHTML = (NOTES[S.step] || []).map(([n, t, j]) => `<li data-n="${n}"><i>${n}</i><span>${t}<small>${j}</small></span></li>`).join('');
+}
+function render(dir){
+  const doIt = () => {
+    $('#card').innerHTML = [null, step1, step2, step3, step4][S.step]();
+    renderStepper(); renderNotes(); bind();
+  };
+  document.documentElement.classList.toggle('back', dir === 'back');
+  if (dir && document.startViewTransition && !reduce) document.startViewTransition(doIt); else doIt();
+}
+
+/* ---------- Comportamiento ---------- */
+function bind(){
+  const on = (id, ev, fn) => { const el = $('#' + id); if (el) el.addEventListener(ev, fn); };
+  const start = () => { if (!S.started){ S.started = true; track('form_start', {formulario:'solicitud_T3.2'}); } };
+  ['name','email','tel','ape','dni','portTel'].forEach(id => {
+    on(id, 'focus', start);
+    on(id, 'input', e => {
+      let v = e.target.value;
+      if (id === 'tel' || id === 'portTel'){ v = fmtTel(v); e.target.value = v; }
+      if (id === 'dni'){ v = v.toUpperCase().replace(/[^0-9A-Z]/g, ''); e.target.value = v; }
+      S.d[id] = v;
+      if ($('#e-' + id).classList.contains('v')) setErr(id, !FIELDS[id].test(v));
+      else e.target.classList.toggle('good', FIELDS[id].test(v));
+      if (id === 'dni' && v.length >= 9) setErr('dni', dniCheck(v) !== true);
+      if (id === 'email'){ const sg = $('#sg-email'); const s = domainSuggest(v); sg.classList.toggle('v', !!s); if (s) sg.innerHTML = `¿Querías decir <button type="button" data-sug="${esc(s)}">${esc(s)}</button>?`; }
+    });
+    on(id, 'blur', e => { if (e.target.value) { const bad = !FIELDS[id].test(S.d[id]); setErr(id, bad); if (bad) track('form_field_error', {campo:id}); } });
+  });
+  on('priv', 'change', e => { S.d.priv = e.target.checked; start(); setErr('priv', false); });
+  on('com', 'change', e => { S.d.com = e.target.checked; });
+  on('comp', 'change', e => { S.d.comp = e.target.value; setErr('comp', !e.target.value); });
+  on('sameHolder', 'change', e => { S.d.sameHolder = e.target.checked; });
+}
+function validateStep(n){
+  const bad = Object.entries(FIELDS).filter(([id, f]) => f.step === n && (!f.when || f.when()) && !f.test(S.d[id])).map(([id]) => id);
+  Object.entries(FIELDS).forEach(([id, f]) => { if (f.step === n) setErr(id, bad.includes(id)); });
+  const es = $('#errsum');
+  if (bad.length){
+    $('#errlist').innerHTML = bad.map(id => `<li><a href="#${id}" data-focus="${id}">${esc(FIELDS[id].label)}: ${esc(fieldMsg(id))}</a></li>`).join('');
+    es.classList.add('v'); es.focus({preventScroll:true}); es.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'center'});
+    bad.forEach(id => track('form_field_error', {campo:id}));
+  } else es.classList.remove('v');
+  return !bad.length;
+}
+function goStep(n, dir){
+  $('#errsum').classList.remove('v');
+  S.step = n; S.max = Math.max(S.max, n); render(dir);
+  if (n <= 3) $('#wrap').scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'start'});
+}
+const A = {
+  next: () => { if (!validateStep(S.step)) return; track('form_step', {paso:S.step, ...(S.step === 1 ? {consentimiento_comercial:S.d.com ? 'sí' : 'no'} : {portabilidad:S.d.porta ? 'sí' : 'no'})}); goStep(S.step + 1, 'fwd'); },
+  prev: () => goStep(S.step - 1, 'back'),
+  porta: b => { S.d.porta = !S.d.porta; b.classList.toggle('on', S.d.porta); b.setAttribute('aria-checked', S.d.porta); $('#portaBox').classList.toggle('v', S.d.porta); ['portTel','comp'].forEach(id => { const el = $('#' + id); if (S.d.porta) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1'); }); if (S.d.porta) setTimeout(() => $('#portTel').focus(), 300); },
+  chgAddr: () => toast('En la web real, volvería a comprobar la cobertura conservando tu tarifa y tus extras.'),
+  'toast-cfg': () => toast('En la web real, volverías al configurador con todo lo elegido.'),
+  wa: () => { track('whatsapp_click', {paso:'formulario_' + S.step}); toast(`WhatsApp se abriría con: «Hola, estoy solicitando la ${TAR.name} (${fmt(total)} €/mes) y tengo una duda.»`); },
+  call: () => { track('call_request_open', {paso:'formulario_' + S.step}); toast('Se abriría «¿Te llamamos?» con la tarifa ya indicada.'); },
+  send: b => { b.disabled = true; b.innerHTML = '<span class="spin"></span>Enviando…'; setTimeout(() => { track('generate_lead', {valor:fmt(total), tecnologia:'fibra', destino:'CRM (simulado)', gclid:'guardado (simulado)'}); S.sent = true; goStep(4, 'fwd'); }, reduce ? 50 : 1100); },
+  restart: () => { Object.assign(S, {step:1, max:1, started:false, sent:false, d:{name:'', email:'', tel:'', priv:false, com:false, ape:'', dni:'', porta:false, portTel:'', comp:'', sameHolder:true}}); render('back'); },
+};
+document.addEventListener('click', e => {
+  const sg = e.target.closest('[data-sug]'); if (sg){ S.d.email = sg.dataset.sug; $('#email').value = S.d.email; $('#sg-email').classList.remove('v'); setErr('email', false); $('#email').classList.add('good'); track('email_suggestion_accept'); return; }
+  const fo = e.target.closest('[data-focus]'); if (fo){ e.preventDefault(); const el = $('#' + fo.dataset.focus); el.focus(); el.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  const g = e.target.closest('[data-go]'); if (g && !g.disabled){ const n = +g.dataset.go; if (n !== S.step && S.step !== 4) goStep(n, n < S.step ? 'back' : 'fwd'); return; }
+  const b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]){ e.preventDefault(); A[b.dataset.a](b); }
+});
+/* Resaltar nota al pasar por su marca */
+document.addEventListener('pointerover', e => { const p = e.target.closest('.pin'); $$('#notesList li').forEach(li => li.classList.toggle('hl', !!p && li.dataset.n === p.dataset.n)); });
+document.addEventListener('focusin', e => { const p = e.target.closest('.pin'); if (p) $$('#notesList li').forEach(li => li.classList.toggle('hl', li.dataset.n === p.dataset.n)); });
+
+$('#annotBtn').addEventListener('click', e => { const on = document.body.classList.toggle('annot'); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); });
+$('#fillBtn').addEventListener('click', () => {
+  if (S.step === 4) return;
+  const demo = {1:{name:'Laura', email:'laura@gmial.com', tel:'612 345 678'}, 2:{ape:'Gil Martín', dni:'12345678Z'}}[S.step];
+  if (!demo){ toast('Revisa el resumen y pulsa «Enviar solicitud».'); return; }
+  const keys = Object.keys(demo); let k = 0;
+  const typeNext = () => {
+    if (k >= keys.length){ if (S.step === 1){ $('#priv').checked = true; S.d.priv = true; setErr('priv', false); } return; }
+    const id = keys[k++], el = $('#' + id), v = demo[id]; let i = 0; el.focus();
+    const t = () => { if (!el.isConnected) return; el.value = v.slice(0, ++i); el.dispatchEvent(new Event('input')); if (i < v.length) setTimeout(t, reduce ? 0 : 65); else { el.dispatchEvent(new Event('blur')); setTimeout(typeNext, 400); } };
+    t();
+  };
+  typeNext();
+});
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('v'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('v'), 3200); }
+
+renderSum(); render();
+track('begin_checkout', {valor:fmt(total), origen:'configurador'});
+})();
+</script>
+</body>
+</html>
