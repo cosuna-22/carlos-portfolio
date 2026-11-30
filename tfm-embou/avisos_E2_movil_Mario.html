@@ -301,7 +301,7 @@ const EV = [
  plan:[{app:'mail', from:'Embou', title:'¿Recomendarías Embou? Una pregunta, diez segundos', prev:'Tu opinión nos ayuda a mejorar el servicio en tu zona…',
    view:{type:'mail', subject:'Mario, ¿recomendarías Embou a un amigo o familiar?', survey:true,
    html:`<p>Hola, Mario: llevas tres meses con nosotros. Una sola pregunta:</p><p><b>Del 0 al 10, ¿con qué probabilidad recomendarías Embou a un amigo o familiar?</b></p>`}}],
- hoy:{text:'Solo recibe la encuesta de relación anual. <b>Su NPS cae unos 20 puntos</b> respecto al del alta.'}},
+ hoy:{text:'Solo recibe la encuesta de relación anual. <b>Su NPS cae unos <span class="red" title="Dato interno de Embou · no mostrable"><span class="sr">dato interno no mostrable</span></span> puntos</b> respecto al del alta.'}},
 {d:'2027-09-01T12:10', short:'Mes 6', t:'¿Sigue todo bien?', tac:'T2.1', est:'e2', canal:'WhatsApp', dolor:'Deterioro a lo largo del año.', src:'Secuencia de T2.1 · texto ilustrativo',
  plan:[{app:'wa', from:'Embou', title:'Embou', prev:'Mario, llevas seis meses con nosotros. ¿Sigue todo bien?', view:{type:'wa', msgs:['Mario, llevas seis meses con nosotros 🙂 <b>¿Sigue todo bien con tu WiMAX?</b>'], qr:['Todo bien','Quiero que me llaméis'], rep:{'Todo bien':'¡Nos alegra! Aquí seguimos para lo que necesites.','Quiero que me llaméis':'Hecho: una persona del equipo te llama hoy. Ya tiene tu línea delante.'}}}],
  hoy:{text:'Seis meses <b>sin ningún contacto</b> de Embou, salvo las facturas.'}},
@@ -381,7 +381,7 @@ function openCall(){
   calls++; drawMeter();
   $('#appRoot').innerHTML = `<div class="call"><div class="av">e</div><h3>Embou</h3><div class="st">Atención al cliente · en espera</div><div class="tm" id="ctm">00:00</div>
     <div class="wv">${Array.from({length:14}, (_, i) => `<i style="height:${8 + (i * 7) % 22}px;animation-delay:${i * .07}s"></i>`).join('')}</div>
-    <div class="note">${EV[ix].incident ? 'Hoy, Mario se entera del corte cuando ya no tiene conexión y <b>tiene que llamar</b>. Con T2.2, el aviso le llega antes: el plan estima <b>3.750 llamadas evitadas</b> al año.' : 'Hoy, la duda sobre su factura <b>acaba en una llamada</b>. Con T2.1, se la explican antes de que llegue.'}</div>
+    <div class="note">${EV[ix].incident ? 'Hoy, Mario se entera del corte cuando ya no tiene conexión y <b>tiene que llamar</b>. Con T2.2, el aviso le llega antes: el plan estima <b><span class="red" title="Dato interno de Embou · no mostrable"><span class="sr">dato interno no mostrable</span></span> llamadas evitadas</b> al año.' : 'Hoy, la duda sobre su factura <b>acaba en una llamada</b>. Con T2.1, se la explican antes de que llegue.'}</div>
     <button class="end" data-close aria-label="Colgar">✆</button></div>`;
   let s = 0; closeApp._t = setInterval(() => { s++; const el = $('#ctm'); if (el) el.textContent = `00:${String(s).padStart(2, '0')}`; else clearInterval(closeApp._t); }, 1000);
 }
