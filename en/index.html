@@ -112,23 +112,25 @@
 <!-- ============ PROYECTOS ============ -->
 <section id="proyectos" class="wrap block" aria-labelledby="h-proy">
   <div class="sec-head reveal">
-    <h2 class="display" id="h-proy">Featured <span class="hl">projects</span></h2>
-    <p>Five academic case studies and one personal project. Figures are targets or forecasts, not real campaign results. Open a case to explore the analysis and my contribution.</p>
+    <h2 class="display" id="h-proy">Projects <span class="hl">projects</span></h2>
+    <p>Real-brand cases from my Master's plus a project of my own. Each one is a campaign: launch it to see its result and open the details to see what I did.</p>
   </div>
 
 
   <div class="campaigns reveal" id="campaigns">
     <div class="camp-bar">
-      <div class="camp-title"><b>Portfolio projects</b><span class="camp-count">6 projects</span></div>
-      <div class="camp-filters" role="group" aria-label="Filter projects by area"><button class="cfilter" type="button" data-filter="all" aria-pressed="true">All<span class="n">6</span></button><button class="cfilter" type="button" data-filter="ecommerce" aria-pressed="false">Ecommerce<span class="n">3</span></button><button class="cfilter" type="button" data-filter="paid" aria-pressed="false">Paid media<span class="n">2</span></button><button class="cfilter" type="button" data-filter="estrategia" aria-pressed="false">Strategy<span class="n">5</span></button><button class="cfilter" type="button" data-filter="research" aria-pressed="false">Research<span class="n">2</span></button></div>
+      <div class="camp-title"><span class="camp-live" aria-hidden="true"></span><b>Campaign panel</b><span class="camp-count"><span id="campOn">0</span> of 6 live</span></div>
+      <div class="camp-filters" role="group" aria-label="Filter campaigns by area"><button class="cfilter" type="button" data-filter="all" aria-pressed="true">All<span class="n">6</span></button><button class="cfilter" type="button" data-filter="ecommerce" aria-pressed="false">Ecommerce<span class="n">3</span></button><button class="cfilter" type="button" data-filter="paid" aria-pressed="false">Paid media<span class="n">2</span></button><button class="cfilter" type="button" data-filter="estrategia" aria-pressed="false">Strategy<span class="n">5</span></button><button class="cfilter" type="button" data-filter="research" aria-pressed="false">Research<span class="n">2</span></button></div>
+      <button type="button" class="btn btn-lime" id="campAll">Launch all</button>
     </div>
-    <ul class="camp-list" aria-label="Portfolio projects">
+    <ul class="camp-list" aria-label="Portfolio cases as campaigns">
       <li class="camp" id="camp-foreo" data-id="foreo" data-cat="paid estrategia research" style="--c:#E6007E">
         <div class="camp-row">
-          <a class="camp-img" href="foreo.html" data-cover="foreo" aria-label="Open FOREO case"><img src="../img/cover-foreo-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">01 · SEO and SEM</span><b><a href="foreo.html">FOREO</a></b></div>
-          <p class="camp-st">Academic project</p>
-          <p class="camp-kpi"><b data-v="5.44" data-dec="2" data-suf="x">5.44x</b><small>Forecast ROAS · base scenario</small></p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the FOREO campaign</span></button>
+          <a class="camp-img" href="foreo.html" tabindex="-1" aria-hidden="true" data-cover="foreo"><img src="../img/cover-foreo-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">01 · SEO and SEM</span><b>FOREO</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
+          <p class="camp-kpi"><b data-v="5.44" data-dec="2" data-suf="x">5.44x</b><small>SEM ROAS in the base scenario</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-foreo"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the FOREO case</span></button>
         </div>
         <div class="camp-det" id="det-foreo" hidden>
@@ -138,7 +140,7 @@
               <span class="pill">ESIC Master's · SEO and SEM</span>
               <h3><a href="foreo.html">FOREO: SEO and SEM so the LED mask gets found</a></h3>
               <p class="desc">88% of organic traffic depended on the brand name, and paid search was hiding the drop. A €550,000 strategy with a technical audit, link building and full-funnel campaigns.</p>
-              <p class="camp-det-kpi"><b>5.44x</b> forecast SEM ROAS in the base scenario · €290,000</p>
+              <p class="camp-det-kpi"><b>5.44x</b> SEM ROAS in the base scenario · €290,000</p>
               <p class="role"><strong>My role:</strong> I was part of the team that developed the strategy.</p>
               <div class="cta-row"><a href="foreo.html" class="more">See the FOREO case <span class="arr" aria-hidden="true">→</span></a></div>
               <div class="tags"><span class="tag">Technical SEO</span><span class="tag">Keyword research</span><span class="tag">Link building</span><span class="tag">Google Ads</span></div>
@@ -148,10 +150,11 @@
       </li>
       <li class="camp" id="camp-playstation" data-id="playstation" data-cat="paid" style="--c:#0070D1">
         <div class="camp-row">
-          <a class="camp-img" href="playstation.html" data-cover="playstation" aria-label="Open PlayStation case"><img src="../img/cover-playstation-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">02 · Paid media</span><b><a href="playstation.html">PlayStation</a></b></div>
-          <p class="camp-st">Academic project</p>
-          <p class="camp-kpi"><b data-v="70" data-dec="0" data-suf=" %">70%</b><small>proposed digital media allocation</small></p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the PlayStation campaign</span></button>
+          <a class="camp-img" href="playstation.html" tabindex="-1" aria-hidden="true" data-cover="playstation"><img src="../img/cover-playstation-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">02 · Paid media</span><b>PlayStation</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
+          <p class="camp-kpi"><b data-v="70" data-dec="0" data-suf=" %">70%</b><small>of the media plan in digital</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-playstation"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the PlayStation case</span></button>
         </div>
         <div class="camp-det" id="det-playstation" hidden>
@@ -161,7 +164,7 @@
               <span class="pill">ESIC Master's · Digital traffic</span>
               <h3><a href="playstation.html">PlayStation: media plan for the Spider‑Man 2 launch</a></h3>
               <p class="desc">A full media plan for the launch of Marvel’s Spider-Man 2, with a split clearly weighted towards digital.</p>
-              <p class="camp-det-kpi"><b>70%</b> proposed digital media allocation · 30% traditional</p>
+              <p class="camp-det-kpi"><b>70%</b> of the media plan in digital · 30% traditional</p>
               <p class="role"><strong>My role:</strong> responsible for the Display and RTB block (programmatic buying).</p>
               <div class="cta-row"><a href="playstation.html" class="more">See the PlayStation case <span class="arr" aria-hidden="true">→</span></a></div>
               <div class="tags"><span class="tag">Media plan</span><span class="tag">Display</span><span class="tag">RTB / Programmatic</span><span class="tag">Paid media</span></div>
@@ -171,10 +174,11 @@
       </li>
       <li class="camp" id="camp-kfc" data-id="kfc" data-cat="ecommerce estrategia" style="--c:#E4002B">
         <div class="camp-row">
-          <a class="camp-img" href="kfc.html" data-cover="kfc" aria-label="Open KFC case"><img src="../img/cover-kfc-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">03 · Omnichannel</span><b><a href="kfc.html">KFC</a></b></div>
-          <p class="camp-st">Academic project</p>
-          <p class="camp-kpi"><b data-v="20" data-dec="0" data-suf=" %">20%</b><small>plan target · own-channel orders</small></p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the KFC campaign</span></button>
+          <a class="camp-img" href="kfc.html" tabindex="-1" aria-hidden="true" data-cover="kfc"><img src="../img/cover-kfc-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">03 · Omnichannel</span><b>KFC</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
+          <p class="camp-kpi"><b data-v="20" data-dec="0" data-suf=" %">20%</b><small>of orders through own channels (up from 14.8%)</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-kfc"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the KFC case</span></button>
         </div>
         <div class="camp-det" id="det-kfc" hidden>
@@ -184,7 +188,7 @@
               <span class="pill">ESIC Master's · Ecommerce and omnichannel</span>
               <h3><a href="kfc.html">KFC: all roads lead home</a></h3>
               <p class="desc">KFC sells €74M a year through delivery, but 85.2% of orders go through Glovo, Uber Eats and Just Eat. An omnichannel plan where the aggregators acquire customers and KFC.es keeps them.</p>
-              <p class="camp-det-kpi"><b>Target: 20%</b> of orders through own channels (up from 14.8%) · €4M plan</p>
+              <p class="camp-det-kpi"><b>20%</b> of orders through own channels (up from 14.8%) · €4M plan</p>
               <p class="role"><strong>My role:</strong> as part of the team, building the Shopify ecommerce store (Eduardo Drop) and writing the plan.</p>
               <div class="cta-row"><a href="kfc.html" class="more">See the KFC case <span class="arr" aria-hidden="true">→</span></a><a href="../eduardo-drop.html" class="more" target="_blank" rel="noopener">See the Shopify store ↗</a></div>
               <div class="tags"><span class="tag">Omnichannel</span><span class="tag">Ecommerce</span><span class="tag">Shopify</span><span class="tag">Loyalty</span></div>
@@ -194,9 +198,10 @@
       </li>
       <li class="camp" id="camp-bmw" data-id="bmw" data-cat="estrategia ecommerce" style="--c:#2A64AC">
         <div class="camp-row">
-          <a class="camp-img" href="bmw.html" data-cover="bmw" aria-label="Open BMW case"><img src="../img/cover-bmw-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">04 · Web and app</span><b><a href="bmw.html">BMW</a></b></div>
-          <p class="camp-st">Academic project</p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the BMW campaign</span></button>
+          <a class="camp-img" href="bmw.html" tabindex="-1" aria-hidden="true" data-cover="bmw"><img src="../img/cover-bmw-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">04 · Web and app</span><b>BMW</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
           <p class="camp-kpi"><b data-v="1" data-dec="0" data-suf=" goal">1 goal</b><small>capture qualified access requests</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-bmw"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the BMW case</span></button>
         </div>
@@ -217,9 +222,10 @@
       </li>
       <li class="camp" id="camp-moeve" data-id="moeve" data-cat="estrategia research" style="--c:#00A27A">
         <div class="camp-row">
-          <a class="camp-img" href="moeve.html" data-cover="moeve" aria-label="Open Moeve case"><img src="../img/cover-moeve-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">05 · Strategy</span><b><a href="moeve.html">Moeve</a></b></div>
-          <p class="camp-st">Academic project</p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the Moeve campaign</span></button>
+          <a class="camp-img" href="moeve.html" tabindex="-1" aria-hidden="true" data-cover="moeve"><img src="../img/cover-moeve-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">05 · Strategy</span><b>Moeve</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
           <p class="camp-kpi"><b data-v="1900" data-dec="0" data-suf=" leads">1,900 leads</b><small>dashboard target · NPS 70</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-moeve"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the Moeve case</span></button>
         </div>
@@ -240,10 +246,11 @@
       </li>
       <li class="camp" id="camp-cierzo" data-id="cierzo" data-cat="estrategia ecommerce" style="--c:#9DB81F">
         <div class="camp-row">
-          <a class="camp-img" href="cierzo.html" data-cover="cierzo" aria-label="Open CIERZO case"><img src="../img/cover-cierzo-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
-          <div class="camp-name"><span class="camp-k">06 · Brand and app</span><b><a href="cierzo.html">CIERZO</a></b></div>
-          <p class="camp-st">Own project · In progress</p>
-          <p class="camp-kpi"><b data-v="10000" data-dec="0" data-pre="€" data-suf="">€10,000</b><small>planned marketing budget · one quarter</small></p>
+          <button type="button" class="camp-sw" aria-pressed="false"><span class="sr-only">Launch the CIERZO campaign</span></button>
+          <a class="camp-img" href="cierzo.html" tabindex="-1" aria-hidden="true" data-cover="cierzo"><img src="../img/cover-cierzo-480.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+          <div class="camp-name"><span class="camp-k">06 · Brand and app</span><b>CIERZO</b></div>
+          <p class="camp-st"><i aria-hidden="true"></i><span>Paused</span></p>
+          <p class="camp-kpi"><b data-v="10000" data-dec="0" data-pre="€" data-suf="">€10,000</b><small>of marketing in one quarter</small></p>
           <button type="button" class="camp-more" aria-expanded="false" aria-controls="det-cierzo"><span class="t">Details</span><span class="ic" aria-hidden="true"></span><span class="sr-only"> of the CIERZO case</span></button>
         </div>
         <div class="camp-det" id="det-cierzo" hidden>
@@ -253,7 +260,7 @@
               <span class="pill">Own project · In progress</span>
               <h3><a href="cierzo.html">CIERZO: coffee for coffee lovers</a></h3>
               <p class="desc">A specialty takeaway coffee brand in Zaragoza: a pre-order app with no queues, a points Club and a pick-up network with partners.</p>
-              <p class="camp-det-kpi"><b>€10,000</b> planned budget for one quarter · social and QR → landing page → app</p>
+              <p class="camp-det-kpi"><b>€10,000</b> of marketing in one quarter · social and QR → landing page → app</p>
               <p class="role"><strong>My role:</strong> brand strategy, buyer persona, value proposition, app prototype and launch plan.</p>
               <div class="cta-row"><a href="cierzo.html" class="more">See the CIERZO case <span class="arr" aria-hidden="true">→</span></a><a href="../app-cierzo.html" class="more" target="_blank" rel="noopener">Try the app ↗</a></div>
               <div class="tags"><span class="tag">Branding</span><span class="tag">App and loyalty</span><span class="tag">Go-to-market</span><span class="tag">Podcast and social</span></div>
