@@ -1875,3 +1875,81 @@ footer.foot .wrap,footer.site-foot .wrap{position:relative;z-index:2}
 .method-band .step{background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important}
 .method-band .mfunnel-track,.method-band .mfunnel-fill{display:none!important}
 .hl,.hl-l,.hl-ink{padding:0!important;background:linear-gradient(transparent 88%,var(--lime) 88%,var(--lime) 97%,transparent 97%)!important}
+/* Legibilidad tipografica (dic 2026): el cuerpo ya era 17px; se suben los secundarios que se leian pequenos (12-15.5px) a 14-16.5px, salvo etiquetas cortas. Solo tamano y encuadre: sin cambios de color, estructura ni temas. */
+body{font-size:17px}
+.nav-links a{font-size:16px}
+.lang-toggle,.theme-toggle{font-size:14px}
+.eyebrow{font-size:14px}
+.hero-status{font-size:15px}
+.btn{font-size:16px}
+.stat p{font-size:16px}
+.filter-btn{font-size:15px}
+.pill,.tag{font-size:14px}
+.role{font-size:16px}
+.camp-count{font-size:15px}
+.camp-k,.camp-grid .camp-k{font-size:14px}
+.camp-kpi small{font-size:14px}
+.camp-st,.camp-grid .camp-st{font-size:14px}
+.camp-go,.camp-more{font-size:15px}
+.det-pill{font-size:14px}
+.det-kpi{font-size:15px}
+.job .when{font-size:16px}
+.job .skills li{font-size:14px}
+.tk h3{font-size:14px}
+.chip .tip{font-size:14px}
+.edu-item .s{font-size:16px}
+.next-card{font-size:16px}
+.c-link small{font-size:14.5px}
+.c-meta{font-size:16px}
+.contact-menu a{font-size:16px}
+.contact-menu small{font-size:14px}
+footer.foot,footer.site-foot{font-size:15px}
+.letter .sig{font-size:14.5px}
+.pillars span{font-size:14.5px}
+.nda-note{font-size:16.5px}
+.crumbs{font-size:15px}
+.ficha dt{font-size:13px}
+.case-toc{font-size:15px}
+.src{font-size:14px}
+.box .lbl{font-size:16px}
+.box .lines{font-size:16.5px}
+.note{font-size:15.5px}
+.legend{font-size:15.5px}
+figcaption{font-size:14.5px}
+.case-nav small{font-size:14px}
+.step p,.method-band .step p{font-size:16.5px}
+.step .ex,.method-band .step .ex{font-size:14px}
+.tc-lead{font-size:16px}
+.tc-meta,.tc-kpi small{font-size:14.5px}
+.tc-acts{font-size:15px}
+.sim-card p{font-size:15px}
+.sim-tab b{font-size:16px}
+.sim-tab small{font-size:13.5px}
+.tc-sim{font-size:14.5px}
+.cfg ul{font-size:15px}
+.cfg .ok{font-size:14px}
+.cfg .btn{font-size:16px}
+.ba ol{font-size:15.5px}
+.segs span{font-size:14.5px}
+.rgap{font-size:16px}
+.cm{font-size:15px}
+.toast{font-size:16px}
+.ad-desc{font-size:15px}
+.serp-tabs{font-size:14.5px}
+.serp-meta,.serp-links small{font-size:14px}
+.serp-note{font-size:13px}
+.sc-d,.sc-links,.sc-p{font-size:14.5px}
+.totem{font-size:14.5px}
+.wa-chat{font-size:15px}
+.esic-pop .msg{font-size:14.5px}
+.esic-pop .foot,.esic-pop .head small{font-size:13px}
+.paper-k{font-size:12px}
+.paper-go{font-size:14px}
+.folder-label{font-size:13px}
+/* Encuadre al crecer el texto: nada se sale ni se solapa */
+img,svg,video{max-width:100%}
+.camp,.job,.edu-item,.faq-item,.letter,.contact-card,.case-nav a,.step,.stat,.tk,.next-card{min-width:0;overflow-wrap:break-word}
+.btn,.filter-btn,.pill,.tag,.chip,.det-pill,.job .skills li{max-width:100%;white-space:normal}
+.contact-menu{max-width:min(92vw,360px)}
+@media(max-width:760px){.hero .btn{font-size:15.5px;padding:13px 18px}.stat p,.stats .stat p{font-size:14.5px}.camp-k,.camp-grid .camp-k{font-size:13.5px}.folder-label{font-size:12px}.nav-contact-btn{font-size:15px}}
+@media(max-width:400px){.nav-contact-btn{font-size:14px;padding-left:10px;padding-right:10px}}
