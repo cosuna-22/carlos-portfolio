@@ -2038,3 +2038,5 @@ footer.foot .wrap,footer.site-foot .wrap{font-size:15.5px}
 
 
 
+/* Movil (~390px): el cuerpo ya era 17px y se leia bien; la subida completa es de escritorio. En movil solo se mantiene lo que hacia falta (botones del hero 15.5px, stats 14.5px, etiquetas del panel 13.5px, skills/pills 14px, desplegable 16/14px y pie 15.5px) y el resto vuelve a su tamano anterior para no apretar tarjetas ni cabecera. */
+@media(max-width:760px){.role{font-size:15px}.job .when{font-size:15px}.edu-item .s{font-size:15px}.c-meta{font-size:15px}.nda p{font-size:15.5px}.box .lines,.lines span{font-size:15.5px}.step p,.method-band .step p{font-size:15.5px}.tc-lead{font-size:15px}.cfg-card ul{font-size:14px}.ba-col ol{font-size:14.5px}.ad .ad-desc,.ad .ad-ext{font-size:14px}.sc-wa-chat p{font-size:14px}.esic-msg{font-size:15px}.note,.legend{font-size:14.5px}}
