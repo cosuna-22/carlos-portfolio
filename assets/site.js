@@ -2,7 +2,7 @@
 var __EN = /^en/i.test(document.documentElement.lang || '');
 var LOC = __EN ? 'en-GB' : 'es-ES';
 function T(s) { return (__EN && T.d[s]) || s; }
-T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": "Switch to dark mode", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Imagen ampliada": "Enlarged image", "Abrir la carpeta": "Open the folder", "Cerrar la carpeta": "Close the folder", "Elige un caso, o baja para verlos uno a uno ↓": "Pick a case, or scroll down to see them one by one ↓", "Pulsa la carpeta para ver los casos, o baja para verlos uno a uno ↓": "Click the folder to see the cases, or scroll down to see them one by one ↓", "Pausar todas": "Pause all", "Lanzar todas": "Launch all", "Pausar": "Pause", "Lanzar": "Launch", "En antena": "Live", "En pausa": "Paused", "Cerrar": "Close", "Detalles": "Details", "Abrir": "Open", "Ver": "View", "Todas": "All", " la campaña ": " the campaign ", "✓ Email copiado: ": "✓ Email copied: "};
+T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": "Switch to dark mode", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Imagen ampliada": "Enlarged image", "Abrir la carpeta": "Open the folder", "Cerrar la carpeta": "Close the folder", "Elige un caso, o baja para verlos uno a uno ↓": "Pick a case, or scroll down to see them one by one ↓", "Pulsa la carpeta para ver los casos, o baja para verlos uno a uno ↓": "Click the folder to see the cases, or scroll down to see them one by one ↓", "Cerrar": "Close", "Detalles": "Details", "Abrir": "Open", "Ver": "View", "✓ Email copiado: ": "✓ Email copied: "};
 
 /* Carlos Osuna · Portfolio — JS compartido (sin dependencias) */
 (function () {
@@ -20,7 +20,7 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
   function syncTheme() {
     var dark = root.dataset.theme === 'dark';
     if (themeBtn) themeBtn.setAttribute('aria-label', dark ? T('Cambiar a modo claro') : T('Cambiar a modo oscuro'));
-    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#121210' : '#F7F6EF');
+    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#11141D' : '#F4F6FC');
   }
   syncTheme();
   if (themeBtn) themeBtn.addEventListener('click', function () {
@@ -172,20 +172,6 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
       else location.href = 'mailto:' + v;
     });
   });
-
-  /* ---- CV: si el PDF aún no está subido, el botón lleva a LinkedIn ---- */
-  var cvLinks = $$('[data-cv]');
-  if (cvLinks.length && location.protocol.indexOf('http') === 0 && window.fetch) {
-    fetch(cvLinks[0].getAttribute('href'), { method: 'HEAD' }).then(function (r) {
-      if (!r.ok) cvLinks.forEach(function (a) {
-        a.removeAttribute('download');
-        a.setAttribute('href', 'https://www.linkedin.com/in/carlos-osuna-274a30227/');
-        a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
-        var lbl = a.querySelector('[data-cv-label]'); if (lbl) lbl.textContent = lbl.dataset.cvLabel;
-        var ic = a.querySelector('svg'); if (ic) ic.outerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-      });
-    }).catch(function () {});
-  }
 
   /* ---- Galería ampliada: se abre desde la miniatura, fundido entre diapositivas, contador y gesto ---- */
   var groups = $$('[data-lightbox]');
@@ -419,44 +405,28 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
   window.addEventListener('pageshow', function () { $$('[data-vt-cover]').forEach(function (n) { n.style.viewTransitionName = ''; n.removeAttribute('data-vt-cover'); }); });
 })();
 
-/* ---- v6 · Panel de campañas: lanzar cada caso y ver su resultado ---- */
+/* ---- v6 · Animación discreta de las cifras de proyecto ---- */
 (function () {
   'use strict';
   var panel = document.getElementById('campaigns'); if (!panel) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rows = Array.prototype.slice.call(panel.querySelectorAll('.camp'));
-  var all = document.getElementById('campAll'), nOn = document.getElementById('campOn');
+  var values = Array.prototype.slice.call(panel.querySelectorAll('.camp-kpi b[data-v]'));
+  var started = false;
   var fmt = function (v, d) { return v.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }); };
-  var count = function (b) {
+  var animate = function (b) {
     var v = parseFloat(b.dataset.v), d = +b.dataset.dec, suf = b.dataset.suf || '', pre = b.dataset.pre || '';
-    if (reduce) { b.textContent = pre + fmt(v, d) + suf; return; }
-    var t0 = performance.now(), dur = 1200;
+    var t0 = performance.now(), dur = 900;
     (function step(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = pre + fmt(v * e, d) + suf; if (k < 1) requestAnimationFrame(step); })(t0);
   };
-  var sync = function () {
-    var n = rows.filter(function (r) { return r.classList.contains('on'); }).length;
-    nOn.textContent = n; panel.classList.toggle('has-on', n > 0);
-    all.textContent = n === rows.length ? T('Pausar todas') : T('Lanzar todas');
+  var start = function () {
+    if (started) return;
+    started = true;
+    if (!reduce) values.forEach(animate);
   };
-  var set = function (r, on) {
-    if (r.classList.contains('on') === on) return;
-    r.classList.toggle('on', on);
-    var sw = r.querySelector('.camp-sw'), name = r.querySelector('.camp-name b').textContent;
-    sw.setAttribute('aria-pressed', on ? 'true' : 'false');
-    sw.querySelector('.sr-only').textContent = (on ? T('Pausar') : T('Lanzar')) + T(' la campaña ') + name;
-    r.querySelector('.camp-st span').textContent = on ? T('En antena') : T('En pausa');
-    if (on) count(r.querySelector('.camp-kpi b'));
-    sync();
-  };
-  rows.forEach(function (r) { r.querySelector('.camp-sw').addEventListener('click', function () { set(r, !r.classList.contains('on')); }); });
-  var cascade = function (on) { rows.forEach(function (r, i) { setTimeout(function () { set(r, on); }, reduce ? 0 : i * 180); }); };
-  all.addEventListener('click', function () { cascade(rows.some(function (r) { return !r.classList.contains('on'); })); });
-  /* Al llegar al panel por primera vez, las campañas se lanzan solas en cascada */
-  var launched = false, launch = function () { if (!launched) { launched = true; setTimeout(function () { cascade(true); }, reduce ? 0 : 1100); } };
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); launch(); } }, { threshold: 0.35 });
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.25 });
     io.observe(panel);
-  } else launch();
+  } else start();
 })();
 
 
@@ -501,18 +471,18 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     });
   });
 
-  /* Enlaces «Lo verás en»: llevan a la campaña, la abren y la lanzan */
   $$('[data-camp]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var li = document.getElementById('camp-' + a.dataset.camp); if (!li) return;
+      var li = document.getElementById('camp-' + a.dataset.camp);
+      if (!li) return;
       e.preventDefault();
-      fl.forEach(function (b) { if (b.dataset.filter === 'all' && b.getAttribute('aria-pressed') !== 'true') b.click(); });
+      var allFilter = fl.find(function (b) { return b.dataset.filter === 'all'; });
+      if (allFilter && allFilter.getAttribute('aria-pressed') !== 'true') allFilter.click();
       li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       setTimeout(function () {
-        if (!li.classList.contains('on')) li.querySelector('.camp-sw').click();
-        if (!li.classList.contains('open')) toggle(li, true);
-        li.querySelector('.camp-more').focus({ preventScroll: true });
-      }, reduce ? 0 : 500);
+        var link = li.querySelector('.camp-name a');
+        if (link) link.focus({ preventScroll: true });
+      }, reduce ? 0 : 450);
     });
   });
 
@@ -545,10 +515,8 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
       raf = (Math.abs(x - rx) + Math.abs(y - ry) > 0.3) ? requestAnimationFrame(loop) : 0;
     };
     var labelFor = function (t) {
-      if (t.closest('.camp-sw')) return t.closest('.camp').classList.contains('on') ? T('Pausar') : T('Lanzar');
       if (t.closest('.camp-more')) return t.closest('.camp').classList.contains('open') ? T('Cerrar') : T('Abrir');
       if (t.closest('.camp-img, .camp-det-img, .media, .zoom, .shot')) return T('Ver');
-      if (t.closest('#campAll')) return T('Todas');
       return '';
     };
     document.addEventListener('pointermove', function (e) {
