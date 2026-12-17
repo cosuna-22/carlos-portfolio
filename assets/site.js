@@ -698,3 +698,60 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     });
   });
 })();
+
+/* ---- Contacto desplegable en cabecera ---- */
+(function(){
+  var header=document.querySelector('header.site'); if(!header) return;
+  var cta=header.querySelector('.nav-cta');
+  if(!cta){var links=header.querySelectorAll('a');for(var i=0;i<links.length;i++){if(/contacto|hablemos|contact|talk/i.test(links[i].textContent)){cta=links[i];break;}}}
+  if(!cta||cta.dataset.contactMenu) return; cta.dataset.contactMenu='1';
+  var en=/^en/i.test(document.documentElement.lang||'');
+  var mail=document.querySelector('a[href^="mailto:"]');
+  var tel=document.querySelector('a[href^="tel:"]');
+  var li=document.querySelector('a[href*="linkedin.com"]');
+  var email=mail?mail.getAttribute('href').replace('mailto:','').split('?')[0]:'carlosubu@gmail.com';
+  var phoneHref=tel?tel.getAttribute('href'):'tel:+34640612904';
+  var phone=tel?tel.textContent.trim():'+34 640 61 29 04';
+  var liHref=li?li.getAttribute('href'):'https://www.linkedin.com/in/carlos-osuna-ubu/';
+  var wrap=document.createElement('span'); wrap.className='contact-menu-wrap';
+  cta.parentNode.insertBefore(wrap,cta);
+  var btn=document.createElement('button'); btn.type='button';
+  btn.className=(cta.className||'')+' contact-menu-btn';
+  btn.textContent=cta.textContent.trim()+' \u25BE';
+  btn.setAttribute('aria-haspopup','true'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','contactMenu');
+  var menu=document.createElement('div'); menu.className='contact-menu'; menu.id='contactMenu'; menu.setAttribute('role','menu');
+  menu.setAttribute('aria-label',en?'Contact options':'Formas de contacto');
+  function item(href,label,sub,external){
+    var a=document.createElement('a'); a.href=href; a.setAttribute('role','menuitem');
+    if(external){a.target='_blank';a.rel='noopener';}
+    var s=document.createElement('span'); s.textContent=label;
+    var sm=document.createElement('small'); sm.textContent=sub; s.appendChild(sm);
+    var ar=document.createElement('span'); ar.textContent=external?'\u2197':'\u2192'; ar.setAttribute('aria-hidden','true');
+    a.appendChild(s); a.appendChild(ar); menu.appendChild(a); return a;
+  }
+  item('mailto:'+email,en?'Write an email':'Escribir un email',email,false);
+  item(phoneHref,en?'Call':'Llamar',phone,false);
+  item(liHref,'LinkedIn','linkedin.com/in/carlos-osuna-ubu',true);
+  var copy=document.createElement('button'); copy.type='button'; copy.setAttribute('role','menuitem');
+  var cs=document.createElement('span'); cs.textContent=en?'Copy email':'Copiar email';
+  var csm=document.createElement('small'); csm.textContent=email; cs.appendChild(csm);
+  copy.appendChild(cs); menu.appendChild(copy);
+  copy.addEventListener('click',function(){
+    function done(){csm.textContent=en?'Copied!':'\u00A1Copiado!';setTimeout(function(){csm.textContent=email;},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done).catch(done);}
+    else{var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done();}
+  });
+  wrap.appendChild(btn); wrap.appendChild(menu); cta.remove();
+  function open(){menu.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  function isOpen(){return menu.classList.contains('open');}
+  btn.addEventListener('click',function(e){e.stopPropagation();isOpen()?close():open();});
+  btn.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();open();var f=menu.querySelector('a,button');if(f)f.focus();}});
+  document.addEventListener('click',function(e){if(isOpen()&&!wrap.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){close();btn.focus();}});
+  menu.addEventListener('keydown',function(e){
+    var items=Array.prototype.slice.call(menu.querySelectorAll('a,button'));var idx=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();(items[idx+1]||items[0]).focus();}
+    if(e.key==='ArrowUp'){e.preventDefault();(items[idx-1]||items[items.length-1]).focus();}
+  });
+})();
