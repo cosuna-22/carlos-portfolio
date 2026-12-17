@@ -2016,3 +2016,13 @@ img,svg,video{max-width:100%}
 .sim-url{font-size:14px}
 .stamp small{font-size:12px}
 @media(max-width:760px){.hero .cta-row .btn{font-size:15.5px;padding:13px 18px}}
+/* Nada queda por debajo de su tamano anterior: pie y botones del panel heredaban 17px */
+footer.foot,footer.site-foot{font-size:17px}
+.camp-go,.camp-more{font-size:16.5px}
+.cm{font-size:17px}
+.esic-msg{font-size:16px}
+
+
+
+
+
