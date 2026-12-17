@@ -1805,3 +1805,10 @@ h2{overflow-wrap:break-word}
 .esic-pop,.esic-card{max-width:calc(100vw - 24px)!important;right:12px!important;left:12px!important;width:auto!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{--lime-ink:#141413;--lime-text:#3F6212}
+.eyebrow,.kicker,.sec-k,.stats b,.stat b,.hero-stats b,.faq summary:hover,.live-count b,.camp-count b{color:var(--lime-text)!important}
+[data-theme="dark"] .eyebrow,[data-theme="dark"] .kicker,[data-theme="dark"] .sec-k,[data-theme="dark"] .stats b,[data-theme="dark"] .stat b,[data-theme="dark"] .faq summary:hover{color:var(--lime)!important}
+.campaigns .eyebrow{color:var(--lime)!important}
+.reveal{opacity:1}
+.esic-pop{max-width:min(360px,calc(100vw - 24px))}
+.lb img{max-width:96vw;max-height:82vh;object-fit:contain}
