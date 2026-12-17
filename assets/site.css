@@ -1715,3 +1715,16 @@ dialog.lb.swap img{opacity:0}
   .logo{font-size:15px}
   .nav .nav-links a.btn{right:104px;padding:0 10px;font-size:13.5px}
 }
+@media (max-width:640px){
+  header.site .nav-links:not(.open) .btn{right:112px;min-height:44px;padding:0 12px;font-size:14px}
+  .camp-row{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"img name sw" "kpi kpi go";column-gap:10px}
+  .camp-row .camp-img{grid-area:img;width:76px;height:64px}
+  .camp-row .camp-name{grid-area:name}
+  .camp-row .camp-sw{grid-area:sw}
+  .camp-row .camp-kpi{grid-area:kpi}
+  .camp-row .camp-more{grid-area:go}
+  .camp-row .camp-st{display:none}
+}
+@media (max-width:359px){
+  header.site .nav-links:not(.open) .btn{right:104px;padding:0 10px;font-size:13.5px}
+}
