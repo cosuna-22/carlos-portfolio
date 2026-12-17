@@ -1843,3 +1843,8 @@ section[id],article[id],div[id]{scroll-margin-top:104px}
 .contact-menu a:hover,.contact-menu button:hover,.contact-menu a:focus-visible,.contact-menu button:focus-visible{background:var(--lime);color:#141413!important;outline:none}
 .contact-menu small{display:block;font-weight:600;opacity:.72;font-size:13px;margin-top:2px;overflow-wrap:anywhere}
 @media(max-width:760px){html{scroll-padding-top:88px!important}section[id],article[id],div[id]{scroll-margin-top:88px}.contact-menu{position:fixed;top:76px;right:12px;left:12px;min-width:0;width:auto}}
+/* Paridad claro/oscuro: mismo diseño y componentes; solo cambia la paleta */
+.hl,.hl-l{background:linear-gradient(transparent 80%,var(--lime) 80%,var(--lime) 97%,transparent 97%)!important;color:inherit!important}
+.big-word .hl,.big-word .hl-l{background:none!important}
+.cfilter[aria-pressed="true"],.filter[aria-pressed="true"]{background:var(--lime)!important;color:#141413!important;border-color:var(--lime)!important}
+.cfilter[aria-pressed="true"] .n,.filter[aria-pressed="true"] .n{color:#141413!important;opacity:.75!important}
