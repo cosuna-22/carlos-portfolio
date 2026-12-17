@@ -1871,3 +1871,7 @@ html:not([data-theme="dark"]) .camp-count span,html:not([data-theme="dark"]) .co
 footer.foot .wrap,footer.site-foot .wrap{position:relative;z-index:2}
 @media(max-width:860px){.method-band .process{padding:24px!important;gap:24px!important}.method-band .mfunnel-track,.method-band .mfunnel-fill{display:none!important}}
 @media(max-width:560px){.method-band .process{padding:20px!important;gap:22px!important}.faq-item summary{padding:16px!important}.faq-item p{padding:0 16px 16px!important}}
+/* Ajuste fino tras verificar en vivo: una sola tarjeta, sin sub-tarjetas ni línea difuminada */
+.method-band .step{background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important}
+.method-band .mfunnel-track,.method-band .mfunnel-fill{display:none!important}
+.hl,.hl-l,.hl-ink{padding:0!important;background:linear-gradient(transparent 88%,var(--lime) 88%,var(--lime) 97%,transparent 97%)!important}
