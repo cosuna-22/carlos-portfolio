@@ -1657,3 +1657,14 @@ dialog.lb.swap img{opacity:0}
 .camp-list{display:block;padding:0}
 .camp-list .camp{background:transparent;border:0;box-shadow:none}
 .camp-list .camp-img{margin:0;border:1.5px solid var(--line)}
+/* Panel campanas restaurado: filas sin solape */
+.campaigns{background:#141413;color:#F7F6EF}
+.camp-list{display:block;padding:0;background:transparent}
+.camp-list .camp{display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.camp-row{display:grid;grid-template-columns:auto 132px minmax(0,1.1fr) 118px minmax(0,1.5fr) auto;align-items:center;gap:18px;padding:14px 22px;position:relative}
+.camp-row>*{position:static;grid-area:auto;margin:0;min-width:0}
+.camp-img{width:132px;aspect-ratio:16/9}
+.camp-name b{font-size:22px;color:#F7F6EF}
+.camp-st{color:#B9B8AF}.camp-kpi b{color:#D4F23A}.camp-kpi small{color:#B9B8AF}
+.camp-det{background:transparent;color:#F7F6EF}
+@media(max-width:620px){.camp-row{grid-template-columns:92px minmax(0,1fr) auto;grid-template-areas:"img name sw" "kpi kpi go";gap:12px;padding:12px 14px}.camp-img{width:92px}.camp-st{display:none}.camp-name b{font-size:19px}}
