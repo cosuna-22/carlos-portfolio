@@ -1680,3 +1680,27 @@ dialog.lb.swap img{opacity:0}
 
 .camp-row .camp-sw{width:52px;height:30px;justify-self:center}.camp-kpi b{display:block;font-size:22px;line-height:1.1;color:#D4F23A}.camp-row .camp-st{background:#2A2A27;color:#D8D7CF;border:1px solid #44443F}
 
+/* Revisión móvil 390px: sin scroll horizontal, textos sin cortar y botones táctiles >=44px */
+@media (max-width:640px){
+  html,body{overflow-x:clip}
+  .wrap{padding:0 18px}
+  .logo{display:inline-flex;align-items:center;min-height:44px}
+  .hero-status{max-width:100%;border-radius:18px;line-height:1.35;padding:10px 14px;text-wrap:balance}
+  .hero-actions .btn{flex:1 1 150px;justify-content:center;min-height:52px}
+  .cfilter{min-height:44px;padding:10px 16px}
+  .camp-row{column-gap:10px}
+  .camp-name,.camp-kpi{min-width:0;overflow-wrap:break-word}
+  .camp-sw::before{content:"";position:absolute;inset:-7px -4px;border-radius:999px}
+  .camp-more{min-width:44px;min-height:44px;padding:0 10px;justify-content:center}
+  .camp-det-txt .cta-row a{display:inline-flex;align-items:center;min-height:44px}
+  #metodo a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .chip{display:inline-flex;align-items:center;min-height:44px}
+  .chip .use{max-width:min(78vw,260px);white-space:normal;text-align:center;line-height:1.3}
+  .edu-item>*{min-width:0;overflow-wrap:break-word}
+  summary{min-height:52px}
+  .contact h2{font-size:clamp(44px,13vw,56px)}
+  .contact .btn,.contact button{min-height:52px}
+  .big-word .bl{touch-action:pan-y}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center;border-radius:20px}
+  .to-top{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
