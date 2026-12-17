@@ -1851,3 +1851,23 @@ section[id],article[id],div[id]{scroll-margin-top:104px}
 .method-band .step .sn{background:var(--lime)!important;color:#141413!important}
 .method-band .step.lit .sn{background:#141413!important;color:var(--lime)!important;border:1.5px solid var(--lime)}
 [data-theme="dark"] .method-band .step::before{background:var(--lime)!important}
+/* ===== Auditoría estructural: detalles «Cómo trabajo» + paridad claro/oscuro ===== */
+.hl,.hl-l,.hl-ink{padding:0 .02em!important;background:linear-gradient(transparent 82%,var(--lime) 82%,var(--lime) 96%,transparent 96%)!important;color:inherit!important;border-radius:0!important;box-shadow:none!important}
+.big-word .hl,.big-word .hl-l,.big-word .hl-ink{background:none!important}
+.h2 em,.sub-h em{padding:0 .04em!important;border-radius:4px}
+.method-band .process{box-sizing:border-box;padding:32px!important;gap:28px!important;overflow:visible!important}
+.method-band .step{box-sizing:border-box;padding:0!important;min-width:0}
+.method-band .step h3,.method-band .step p{opacity:1!important}
+.method-band .step .sn,.method-band .step.lit .sn{box-sizing:border-box;width:48px!important;height:48px!important;flex:0 0 48px;background:var(--lime)!important;color:#141413!important;border:1.5px solid #141413!important;transform:none!important}
+.method-band .step::before{height:6px!important;margin:18px 0 16px!important;border-radius:999px;transform:none!important;width:var(--w,100%)!important}
+.method-band .step .ex{margin-top:auto!important;padding-top:16px}
+.method-band .mfunnel-track{left:56px!important;right:calc((100% - 148px)/4 + 8px)!important;top:54px!important;height:3px!important;background:color-mix(in srgb,var(--ink) 18%,transparent)!important}
+.method-band .mfunnel-fill{background:var(--ink)!important}
+[data-theme="dark"] .method-band .mfunnel-fill{background:var(--lime)!important}
+html:not([data-theme="dark"]) .camp-count span,html:not([data-theme="dark"]) .contact .hand,html:not([data-theme="dark"]) .faq-item summary:hover{color:#3F6212!important}
+.faq-item summary{padding:18px 20px!important}
+.faq-item p{padding:0 20px 18px!important}
+.badge{background:var(--bg)!important;border:1.5px solid var(--line)!important;border-radius:50%!important;box-sizing:border-box}
+footer.foot .wrap,footer.site-foot .wrap{position:relative;z-index:2}
+@media(max-width:860px){.method-band .process{padding:24px!important;gap:24px!important}.method-band .mfunnel-track,.method-band .mfunnel-fill{display:none!important}}
+@media(max-width:560px){.method-band .process{padding:20px!important;gap:22px!important}.faq-item summary{padding:16px!important}.faq-item p{padding:0 16px 16px!important}}
