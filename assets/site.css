@@ -1812,3 +1812,8 @@ h2{overflow-wrap:break-word}
 .reveal{opacity:1}
 .esic-pop{max-width:min(360px,calc(100vw - 24px))}
 .lb img{max-width:96vw;max-height:82vh;object-fit:contain}
+.hl-l{background:linear-gradient(transparent 62%,var(--lime) 62%)!important;color:inherit!important}
+.campaigns .live,.camp-live,.live-pill{white-space:nowrap;color:#141413!important}
+.campaigns .live b,.camp-live b,.live-pill b{color:#3F6212!important}
+@media(max-width:640px){header.site .nav-links.open{background:var(--bg)!important;backdrop-filter:none!important;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.to-top{bottom:84px!important}}
