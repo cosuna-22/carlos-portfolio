@@ -1848,3 +1848,6 @@ section[id],article[id],div[id]{scroll-margin-top:104px}
 .big-word .hl,.big-word .hl-l{background:none!important}
 .cfilter[aria-pressed="true"],.filter[aria-pressed="true"]{background:var(--lime)!important;color:#141413!important;border-color:var(--lime)!important}
 .cfilter[aria-pressed="true"] .n,.filter[aria-pressed="true"] .n{color:#141413!important;opacity:.75!important}
+.method-band .step .sn{background:var(--lime)!important;color:#141413!important}
+.method-band .step.lit .sn{background:#141413!important;color:var(--lime)!important;border:1.5px solid var(--lime)}
+[data-theme="dark"] .method-band .step::before{background:var(--lime)!important}
