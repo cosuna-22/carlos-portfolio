@@ -2092,3 +2092,8 @@ html[data-theme=dark] .serp .serp-tabs span{color:#bdc1c6!important}
 html[data-theme=dark] .serp .serp-tabs span.on{color:#8ab4f8!important}
 html[data-theme=dark] .serp .ad-label,html[data-theme=dark] .serp .ad-top b,html[data-theme=dark] .serp #serpQ{color:#e8eaed!important}
 html[data-theme=dark] .serp .ad-top small,html[data-theme=dark] .serp .ad-desc,html[data-theme=dark] .serp .ad-ext,html[data-theme=dark] .serp .sitelinks a small{color:#bdc1c6!important}
+
+.serp .g-logo .g-b{color:#4285f4!important}.serp .g-logo .g-r{color:#ea4335!important}.serp .g-logo .g-y{color:#fbbc05!important}.serp .g-logo .g-g{color:#34a853!important}
+.serp .serp-tabs span:nth-child(n){display:block!important}
+
+
