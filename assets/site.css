@@ -2005,3 +2005,6 @@ header.site .nav-links.open{padding-bottom:calc(110px + env(safe-area-inset-bott
 .process a{text-decoration:underline;text-underline-offset:3px}
 .process .tag,.process .chip{background:transparent!important;border-color:#141413!important}
 .serp-tabs .on{border-bottom-color:#141413!important}
+
+.method-band .step .ex,.method-band .step .ex a,.method-band .section-head p,.method-band .sec-head p,.process .step .ex,.process .step .ex a{color:#141413!important;opacity:1!important}
+
