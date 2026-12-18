@@ -1787,3 +1787,7 @@ html[data-theme="light"] .hero::before{opacity:.5}
 .hero{overflow:visible}
 .hero::before{background:radial-gradient(760px 540px at 76% 4%,rgba(212,242,58,.18),rgba(212,242,58,0) 58%),radial-gradient(620px 460px at 6% 92%,rgba(212,242,58,.09),rgba(212,242,58,0) 58%)}
 @media(max-width:640px){.hero::before{background:radial-gradient(440px 380px at 80% 0%,rgba(212,242,58,.16),rgba(212,242,58,0) 58%),radial-gradient(380px 340px at 4% 96%,rgba(212,242,58,.08),rgba(212,242,58,0) 58%)}}
+/* Hero: aire bajo la cabecera sticky y pildora de disponibilidad siempre visible (no depende del reveal). */
+.hero{padding-top:clamp(36px,5vh,56px)}
+.hero .status{opacity:1;transform:none;position:relative;z-index:1}
+@media(max-width:640px){.hero{padding-top:28px}}
