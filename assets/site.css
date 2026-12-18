@@ -1806,3 +1806,4 @@ html[data-theme="dark"] .hero,html[data-theme="light"] .hero{background-image:no
 .method-band .step p,.method-band .step a,.method-band .section-head p{color:#2A2A26!important}
 
 
+.method-band a{color:#141413!important;text-decoration-color:rgba(20,20,19,.45)}
