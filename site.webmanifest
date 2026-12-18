@@ -5,8 +5,8 @@
  "start_url": "/carlos-portfolio/",
  "scope": "/carlos-portfolio/",
  "display": "browser",
- "background_color": "#F4F6FC",
- "theme_color": "#F4F6FC",
+ "background_color": "#F7F6EF",
+ "theme_color": "#F7F6EF",
  "icons": [
   {
    "src": "img/apple-touch-icon.png",
