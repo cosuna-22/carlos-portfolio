@@ -1802,3 +1802,7 @@ main,.wrap,.hero{overflow:visible!important}
 @media(max-width:640px){.hero::before{background:radial-gradient(380px 340px at 78% 0%,rgba(212,242,58,.15),rgba(212,242,58,0) 55%),radial-gradient(340px 300px at 6% 96%,rgba(212,242,58,.07),rgba(212,242,58,0) 55%)}}
 /* Causa del rectangulo en oscuro: html[data-theme=dark] .hero tenia mas especificidad que .hero{background:none} y seguia pintando el degradado sobre la caja del hero. Se anula con la misma especificidad; la luz vive solo en .hero::before a todo el ancho. */
 html[data-theme="dark"] .hero,html[data-theme="light"] .hero{background-image:none}
+/* Contraste: texto negro sobre la banda lima en claro y oscuro. */
+.method-band .step p,.method-band .step a,.method-band .section-head p{color:#2A2A26!important}
+
+
