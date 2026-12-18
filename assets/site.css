@@ -1783,3 +1783,7 @@ html[data-theme="light"] .hero::before{opacity:.5}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:36px}.hero h1{max-width:12ch}.hero-photo{max-width:640px;margin-inline:auto}}
 @media(max-width:640px){.wrap{padding-inline:20px}.nav{min-height:64px}.hero{padding:28px 0 44px}.hero::before{top:-64px;background:radial-gradient(520px 420px at 88% 2%,rgba(212,242,58,.18),rgba(212,242,58,0) 62%),radial-gradient(420px 360px at 0% 96%,rgba(212,242,58,.09),rgba(212,242,58,0) 60%)}.hero-photo{max-width:none}}
 @media(max-width:640px){.hero{overflow:visible}}@media(max-width:640px){.hero h1{font-size:clamp(2.55rem,13vw,3.4rem);line-height:.98}}
+/* Luz sin corte (2): el overflow:hidden heredado de .hero recortaba la capa de luz al ancho del contenedor. Visible + desvanecido a cero antes del borde del viewport. */
+.hero{overflow:visible}
+.hero::before{background:radial-gradient(760px 540px at 76% 4%,rgba(212,242,58,.18),rgba(212,242,58,0) 58%),radial-gradient(620px 460px at 6% 92%,rgba(212,242,58,.09),rgba(212,242,58,0) 58%)}
+@media(max-width:640px){.hero::before{background:radial-gradient(440px 380px at 80% 0%,rgba(212,242,58,.16),rgba(212,242,58,0) 58%),radial-gradient(380px 340px at 4% 96%,rgba(212,242,58,.08),rgba(212,242,58,0) 58%)}}
