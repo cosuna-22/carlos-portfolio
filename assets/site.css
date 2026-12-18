@@ -1998,3 +1998,13 @@ header.site .nav-links.open{padding-bottom:calc(110px + env(safe-area-inset-bott
 .to-top{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 .chip .use{left:0!important;transform:none!important;max-width:78vw!important}
 }
+/* COMO TRABAJO: la banda real es .process; todo negro sobre lima en ambos temas. */
+.process{background:var(--lime)!important;color:#141413!important}
+.process *{color:#141413!important;opacity:1!important}
+.process .step{background:transparent!important;box-shadow:none!important}
+.process a{text-decoration:underline;text-underline-offset:3px}
+.process .tag,.process .chip{background:transparent!important;border-color:#141413!important}
+.serp-tabs .on{border-bottom-color:#141413!important}
+
+.method-band .step .ex,.method-band .step .ex a,.method-band .section-head p,.method-band .sec-head p,.process .step .ex,.process .step .ex a{color:#141413!important;opacity:1!important}
+
