@@ -1850,7 +1850,7 @@ html[data-theme="dark"] .btn-lime{box-shadow:4px 4px 0 var(--lime)}
 .box.dark .tagk,.card.dark .tagk,.box.dark .lbl,.card.dark .lbl,.box.dark .big,.card.dark .big{color:var(--lime)!important}
 .box.dark .tag,.card.dark .tag,.box.dark .chip,.card.dark .chip{background:#26261F!important;border-color:#8F8E81!important}
 .serp{background:#FFFDF4!important;color:#141413!important;border:2px solid #141413!important;box-shadow:6px 6px 0 #141413}
-.serp *{color:#141413!important;opacity:1!important}
+.serp *{color:#141413!important}
 .serp h3{text-decoration:underline;text-underline-offset:3px}
 .serp p{color:#33332E!important}
 .serp .url,.serp .ad-url,.serp .site{color:#3F6212!important}
@@ -2005,6 +2005,33 @@ header.site .nav-links.open{padding-bottom:calc(110px + env(safe-area-inset-bott
 .process a{text-decoration:underline;text-underline-offset:3px}
 .process .tag,.process .chip{background:transparent!important;border-color:#141413!important}
 .serp-tabs .on{border-bottom-color:#141413!important}
+/* SERP animada + encuadre EN (20261218animen1) */
+.serp .ad{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.serp.shown .ad{opacity:1;transform:none}
+.serp .sitelinks a{opacity:0;transform:translateY(8px);transition:opacity .55s ease,transform .55s ease}
+.serp.shown .sitelinks a{opacity:1;transform:none}
+.serp.shown .sitelinks a:nth-child(2){transition-delay:.12s}
+.serp.shown .sitelinks a:nth-child(3){transition-delay:.24s}
+.serp.shown .sitelinks a:nth-child(4){transition-delay:.36s}
+#serpQ,.serp .ad-title,.serp .ad-desc,.serp .sitelinks b,.serp .sitelinks small{overflow-wrap:anywhere}
+.serp .ad,.serp .sitelinks a{min-width:0}
+@media(max-width:640px){.serp{padding:16px!important}.serp .ad{padding:18px!important}.serp .sitelinks{grid-template-columns:1fr!important}.serp-tabs{overflow-x:auto;scrollbar-width:none}.serp-tabs>*{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.serp .ad,.serp .sitelinks a{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.serp .caret{animation:none!important}}
+html[lang=en] .stat b{display:block;min-height:2.05em;overflow-wrap:anywhere}
+html[lang=en] .camp-k{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+html[lang=en] .camp-kpi b{white-space:normal!important;overflow-wrap:anywhere}
+html[lang=en] .camp-kpi small,html[lang=en] .camp-note,html[lang=en] .camp-camp{overflow-wrap:anywhere}
+html[lang=en] .btn,html[lang=en] .filter-btn,html[lang=en] .chip{white-space:normal!important;text-align:center;overflow-wrap:anywhere}
+html[lang=en] .nav-links a{white-space:nowrap}
+html[lang=en] .case-meta div,html[lang=en] .case-stats div{min-width:0;overflow-wrap:anywhere}
+html[lang=en] .case-title,html[lang=en] .case-hero h1{overflow-wrap:anywhere;text-wrap:balance}
+html[lang=en] .bar-label{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+html[lang=en] .project-card h3,html[lang=en] .card h3,html[lang=en] .learn-card h3,html[lang=en] .step h3{overflow-wrap:anywhere;text-wrap:balance}
+html[lang=en] .project-card,html[lang=en] .card,html[lang=en] .learn-card,html[lang=en] .tk-group,html[lang=en] .exp-item{min-width:0}
+html[lang=en] .contact-menu a,html[lang=en] .contact-card a,html[lang=en] footer a{overflow-wrap:anywhere}
+html[lang=en] .faq summary,html[lang=en] .exp-role,html[lang=en] .exp-org{overflow-wrap:anywhere}
+@media(max-width:1180px){html[lang=en] header.site .nav-links{gap:14px!important}html[lang=en] header.site .nav-links a{font-size:14px!important}}
+@media(max-width:640px){html[lang=en] .case-meta{grid-template-columns:1fr 1fr!important}html[lang=en] .case-stats{grid-template-columns:1fr 1fr!important}html[lang=en] .stats-grid{grid-template-columns:1fr 1fr!important}html[lang=en] .hero-actions .btn{flex:1 1 100%}html[lang=en] .filters{flex-wrap:wrap!important;overflow:visible!important}}
 
 .method-band .step .ex,.method-band .step .ex a,.method-band .section-head p,.method-band .sec-head p,.process .step .ex,.process .step .ex a{color:#141413!important;opacity:1!important}
 

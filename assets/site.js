@@ -157,7 +157,7 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
       (function t() { if (k <= query.length) { serpQ.textContent = query.slice(0, k++); setTimeout(t, 55); } else setTimeout(function () { serp.classList.add('shown'); }, 250); })();
     };
     if ('IntersectionObserver' in window) {
-      var so = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { so.disconnect(); run(); } }, { threshold: 0.15 });
+      var so = new IntersectionObserver(function (en) { if (en[0].isIntersecting || en[0].boundingClientRect.bottom < 0) { so.disconnect(); run(); } }, { threshold: 0.15 });
       so.observe(serp);
     } else run();
   }
