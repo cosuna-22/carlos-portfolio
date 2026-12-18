@@ -741,7 +741,7 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done).catch(done);}
     else{var t=document.createElement('textarea');t.value=email;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done();}
   });
-  wrap.appendChild(btn); wrap.appendChild(menu); cta.remove();
+  wrap.appendChild(btn); wrap.appendChild(menu); cta.remove(); var tools=header.querySelector('.nav-tools'); if(tools) tools.insertBefore(wrap,tools.firstChild);
   function open(){menu.classList.add('open');btn.setAttribute('aria-expanded','true');}
   function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
   function isOpen(){return menu.classList.contains('open');}
