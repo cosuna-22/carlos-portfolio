@@ -2081,3 +2081,14 @@ html[data-theme=dark] .serp .serp-tabs span.on{color:#8ab4f8!important;border-bo
 @media(max-width:640px){.serp{padding:16px 16px 12px!important}.serp-head{gap:12px}.g-logo{font-size:24px;letter-spacing:-2px}.serp .serp-bar{height:44px;padding-left:14px;font-size:15px}.serp-icons{gap:9px;padding-left:9px}.serp-icons svg{width:20px;height:20px}.serp-clear{display:none}.serp .serp-tabs{margin-left:0!important;gap:16px}.serp .serp-meta{margin-left:2px!important}.serp .ad{margin-left:0!important;padding:14px 0 2px!important}.serp .sitelinks{grid-template-columns:1fr 1fr!important;gap:2px 20px}}
 @media(max-width:420px){.serp .sitelinks{grid-template-columns:1fr!important}.serp .ad h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.serp .ad,.serp .sitelinks a{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.serp .qc,.serp .caret{animation:none!important}}
+.serp .serp-bar>svg{display:none!important}
+.serp .ad-label{display:block;font-size:14px;font-weight:700;line-height:20px;color:var(--g-text)!important;margin:0 0 8px!important;background:transparent!important;border:0!important;padding:0!important;letter-spacing:0!important;text-transform:none!important}
+.serp .ad-top b{display:block;font-size:14px;font-weight:400;line-height:20px;color:var(--g-text)!important}
+.serp .ad h3{text-decoration:none!important}
+.serp .serp-tabs span{display:block!important}
+html[data-theme=dark] .serp .g-b{color:#4285f4!important}html[data-theme=dark] .serp .g-r{color:#ea4335!important}html[data-theme=dark] .serp .g-y{color:#fbbc05!important}html[data-theme=dark] .serp .g-g{color:#34a853!important}
+html[data-theme=dark] .serp .serp-meta,html[data-theme=dark] .serp .serp-note{color:#9aa0a6!important}
+html[data-theme=dark] .serp .serp-tabs span{color:#bdc1c6!important}
+html[data-theme=dark] .serp .serp-tabs span.on{color:#8ab4f8!important}
+html[data-theme=dark] .serp .ad-label,html[data-theme=dark] .serp .ad-top b,html[data-theme=dark] .serp #serpQ{color:#e8eaed!important}
+html[data-theme=dark] .serp .ad-top small,html[data-theme=dark] .serp .ad-desc,html[data-theme=dark] .serp .ad-ext,html[data-theme=dark] .serp .sitelinks a small{color:#bdc1c6!important}
