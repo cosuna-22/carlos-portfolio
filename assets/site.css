@@ -1800,3 +1800,5 @@ html[data-theme="light"] .hero::before{opacity:.5}
 main,.wrap,.hero{overflow:visible!important}
 .hero::before{left:50%;width:100vw;margin-left:-50vw;transform:none;background:radial-gradient(540px 440px at 70% 2%,rgba(212,242,58,.17),rgba(212,242,58,0) 55%),radial-gradient(520px 420px at 8% 94%,rgba(212,242,58,.08),rgba(212,242,58,0) 55%)}
 @media(max-width:640px){.hero::before{background:radial-gradient(380px 340px at 78% 0%,rgba(212,242,58,.15),rgba(212,242,58,0) 55%),radial-gradient(340px 300px at 6% 96%,rgba(212,242,58,.07),rgba(212,242,58,0) 55%)}}
+/* Causa del rectangulo en oscuro: html[data-theme=dark] .hero tenia mas especificidad que .hero{background:none} y seguia pintando el degradado sobre la caja del hero. Se anula con la misma especificidad; la luz vive solo en .hero::before a todo el ancho. */
+html[data-theme="dark"] .hero,html[data-theme="light"] .hero{background-image:none}
