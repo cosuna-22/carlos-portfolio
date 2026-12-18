@@ -1,0 +1,17 @@
+# Carlos Osuna — Marketing digital en Zaragoza
+
+> Portfolio de Carlos Osuna, graduado en Marketing e Investigacion de Mercados (Universidad de Zaragoza) y titulado del Master en Marketing Digital de ESIC Aragon (2026). Su formacion y sus proyectos se han orientado sobre todo a SEM y paid media, ecommerce, social media y analitica. Disponible para incorporarse en Zaragoza. Espanol nativo e ingles B2.
+
+## Paginas principales
+
+- [Inicio (ES)](https://cosuna-22.github.io/carlos-portfolio/): perfil, proyectos, experiencia y contacto.
+- [Home (EN)](https://cosuna-22.github.io/carlos-portfolio/en/): English version.
+
+## Casos
+
+- [FOREO](https://cosuna-22.github.io/carlos-portfolio/foreo.html): SEO y SEM.
+- [PlayStation](https://cosuna-22.github.io/carlos-portfolio/playstation.html): plan de medios.
+- [KFC](https://cosuna-22.github.io/carlos-portfolio/kfc.html): omnicanalidad y ecommerce.
+- [BMW](https://cosuna-22.github.io/carlos-portfolio/bmw.html): web y app.
+- [Moeve](https://cosuna-22.github.io/carlos-portfolio/moeve.html): estrategia digital.
+- [CIERZO](https://cosuna-22.github.io/carlos-portfolio/cierzo.html): marca y app, proyecto propio.

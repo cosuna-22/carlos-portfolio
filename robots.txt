@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cosuna-22.github.io/carlos-portfolio/sitemap.xml
