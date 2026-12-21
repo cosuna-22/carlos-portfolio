@@ -2,7 +2,7 @@
 var __EN = /^en/i.test(document.documentElement.lang || '');
 var LOC = __EN ? 'en-GB' : 'es-ES';
 function T(s) { return (__EN && T.d[s]) || s; }
-T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": "Switch to dark mode", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Imagen ampliada": "Enlarged image", "Abrir la carpeta": "Open the folder", "Cerrar la carpeta": "Close the folder", "Elige un caso, o baja para verlos uno a uno ↓": "Pick a case, or scroll down to see them one by one ↓", "Pulsa la carpeta para ver los casos, o baja para verlos uno a uno ↓": "Click the folder to see the cases, or scroll down to see them one by one ↓", "Pausar todas": "Pause all", "Lanzar todas": "Launch all", "Pausar": "Pause", "Lanzar": "Launch", "En antena": "Live", "En pausa": "Paused", "Cerrar": "Close", "Detalles": "Details", "Abrir": "Open", "Ver": "View", "Todas": "All", " la campaña ": " the campaign ", "✓ Email copiado: ": "✓ Email copied: "};
+T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra": "Drag", "Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": "Switch to dark mode", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Imagen ampliada": "Enlarged image", "Abrir la carpeta": "Open the folder", "Cerrar la carpeta": "Close the folder", "Elige un caso, o baja para verlos uno a uno ↓": "Pick a case, or scroll down to see them one by one ↓", "Pulsa la carpeta para ver los casos, o baja para verlos uno a uno ↓": "Click the folder to see the cases, or scroll down to see them one by one ↓", "Pausar todas": "Pause all", "Lanzar todas": "Launch all", "Pausar": "Pause", "Lanzar": "Launch", "En antena": "Live", "En pausa": "Paused", "Cerrar": "Close", "Detalles": "Details", "Abrir": "Open", "Ver": "View", "Todas": "All", " la campaña ": " the campaign ", "✓ Email copiado: ": "✓ Email copied: "};
 
 /* Carlos Osuna · Portfolio — JS compartido (sin dependencias) */
 (function () {
@@ -547,7 +547,11 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     var labelFor = function (t) {
       if (t.closest('.camp-sw')) return t.closest('.camp').classList.contains('on') ? T('Pausar') : T('Lanzar');
       if (t.closest('.camp-more')) return t.closest('.camp').classList.contains('open') ? T('Cerrar') : T('Abrir');
-      if (t.closest('.camp-img, .camp-det-img, .media, .zoom, .shot')) return T('Ver');
+      if (t.closest('.shot, .zoom')) return T('Ampliar');
+      if (t.closest('.camp-img, .camp-det-img, .camp-name a, .case-nav a, .sitelinks a, .nf-cases a')) return T('Ver caso');
+      if (t.closest('[data-copy]')) return T('Copiar');
+      if (t.closest('.sem input[type=range]')) return T('Arrastra');
+      if (t.closest('.media')) return T('Ver');
       if (t.closest('#campAll')) return T('Todas');
       return '';
     };
@@ -555,7 +559,7 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
       if (e.pointerType !== 'mouse') return;
       x = e.clientX; y = e.clientY; ring.classList.add('on');
       var t = e.target, l = t && t.closest ? labelFor(t) : '';
-      lab.textContent = l; ring.classList.toggle('big', !!l);
+      lab.textContent = l; ring.classList.toggle('big', !!l); ring.classList.toggle('wide', l.length > 6);
       ring.classList.toggle('dark', !!(t.closest && t.closest('.stats, .camp-bar, .contact, footer, .card.dark, .inv')));
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
@@ -786,4 +790,63 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     }
     lastY = y;
   }, { passive: true });
+})();
+
+/* ---- v9 · Simulador de campaña SEM ---- */
+(function () {
+  'use strict';
+  var sim = document.getElementById('sim'); if (!sim) return;
+  var en = (document.documentElement.lang || 'es').slice(0, 2) === 'en', loc = en ? 'en-GB' : 'es-ES';
+  var $ = function (id) { return document.getElementById(id); };
+  var keys = ['budget', 'cpc', 'ctr', 'cr', 'aov'], inp = {};
+  keys.forEach(function (k) { inp[k] = $('sim-' + k); });
+  var nf = function (v, d) { return v.toLocaleString(loc, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0, useGrouping: 'always' }); };
+  var eur = function (v, d) { return en ? '€' + nf(v, d) : nf(v, d) + ' €'; };
+  var fmtIn = function (k, v) {
+    if (k === 'budget') return eur(v); if (k === 'aov') return eur(v);
+    if (k === 'cpc') return eur(v, 2);
+    return nf(v, 1) + (en ? '%' : ' %');
+  };
+  var prev = {};
+  var put = function (id, txt) {
+    var el = $(id); if (!el || el.textContent === txt) return;
+    el.textContent = txt;
+    if (prev[id] !== undefined) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    prev[id] = txt;
+  };
+  var width = function (v, max) { return max > 1 && v > 0 ? Math.max(3, Math.log10(v) / Math.log10(max) * 100) : 0; };
+  var verdict = function (r, cpa) {
+    if (r >= 4) return en ? 'Very profitable: every €1 invested brings back ' + eur(r, 2) + '. Time to scale, watching that CPC does not shoot up.' : 'Muy rentable: por cada 1 € invertido vuelven ' + eur(r, 2) + '. Toca escalar, vigilando que el CPC no se dispare.';
+    if (r >= 2) return en ? 'Profitable: every €1 brings back ' + eur(r, 2) + '. Better landing pages or higher order value would push it further.' : 'Rentable: por cada 1 € vuelven ' + eur(r, 2) + '. Mejorar la landing o subir el ticket la llevaría más lejos.';
+    if (r >= 1) return en ? 'It pays for itself, but barely: once product costs are included it may lose money. I would optimise CPC and conversion before scaling.' : 'Se paga sola, pero justa: con el coste del producto puede perder dinero. Optimizaría CPC y conversión antes de escalar.';
+    return en ? 'Losing money: each sale costs ' + eur(cpa) + ' to win. Cut CPC with negative keywords and improve the landing before spending more.' : 'Pierde dinero: cada venta cuesta ' + eur(cpa) + ' conseguirla. Bajaría el CPC con negativas y mejoraría la landing antes de invertir más.';
+  };
+  var calc = function () {
+    var v = {}; keys.forEach(function (k) {
+      var el = inp[k]; v[k] = parseFloat(el.value);
+      el.style.setProperty('--fill', ((v[k] - el.min) / (el.max - el.min) * 100) + '%');
+      $('sim-' + k + '-v').textContent = fmtIn(k, v[k]);
+    });
+    var clicks = v.budget / v.cpc, imp = clicks / (v.ctr / 100), conv = clicks * v.cr / 100, rev = conv * v.aov;
+    var roas = rev / v.budget, cpa = conv > 0 ? v.budget / conv : 0;
+    put('sim-o-clicks', nf(clicks)); put('sim-o-conv', nf(conv)); put('sim-o-rev', eur(rev)); put('sim-o-cpa', eur(cpa));
+    put('sim-o-roas', nf(roas, 2) + 'x');
+    $('sim-o-imp').textContent = nf(imp); $('sim-o-clk2').textContent = nf(clicks); $('sim-o-cnv2').textContent = nf(conv);
+    $('sim-f-imp').style.width = '100%'; $('sim-f-clk').style.width = width(clicks, imp) + '%'; $('sim-f-cnv').style.width = width(conv, imp) + '%';
+    $('sim-o-bar').style.width = Math.min(100, roas * 10) + '%';
+    sim.querySelector('.sem-roas').classList.toggle('low', roas < 1);
+    $('sim-o-verdict').textContent = verdict(roas, cpa);
+    var lr = $('sem-live-roas'), lc = $('sem-live-conv'); if (lr) { lr.textContent = nf(roas, 2) + 'x'; lc.textContent = nf(conv); }
+  };
+  var pres = Array.prototype.slice.call(sim.querySelectorAll('.sem-pre'));
+  keys.forEach(function (k) { inp[k].addEventListener('input', function () { pres.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); calc(); }); });
+  pres.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.dataset.p.split(',');
+      keys.forEach(function (k, i) { inp[k].value = p[i]; });
+      pres.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      calc();
+    });
+  });
+  calc();
 })();

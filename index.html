@@ -36,7 +36,7 @@
 
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261221ux">
+<link rel="stylesheet" href="assets/site.css?v=20261221vt">
 <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('co-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#121210':'#F7F6EF';}catch(e){}})();</script>
 <link rel="preload" as="image" type="image/webp" imagesrcset="img/carlos-osuna-480.webp 480w, img/carlos-osuna-640.webp 640w, img/carlos-osuna-960.webp 960w, img/carlos-osuna.webp 1290w" imagesizes="(max-width: 900px) calc(100vw - 48px), 600px" fetchpriority="high">
 <script type="application/ld+json">
@@ -607,6 +607,69 @@
   </div>
 </section>
 
+<!-- ============ SIMULADOR SEM ============ -->
+<section class="wrap block" id="simulador" aria-labelledby="simTitle">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:14px">Ahora te toca a ti</p>
+      <h2 class="display" id="simTitle">Lanza tu campaña <span class="hl">en Google.</span></h2>
+    </div>
+    <p>Mueve las palancas de una campaña de búsqueda y mira en directo cuántos clics, ventas e ingresos genera. Así pienso cada euro antes de invertirlo.</p>
+  </div>
+  <div class="sem reveal" id="sim">
+    <form class="sem-controls" aria-label="Palancas de la campaña" onsubmit="return false">
+      <div class="sem-pres" role="group" aria-label="Escenarios de ejemplo"><span class="sem-pres-l">Escenario</span><button type="button" class="sem-pre" data-p="1500,1.2,3,1.5,90">Prudente</button><button type="button" class="sem-pre" data-p="3000,0.8,4,2.5,120" aria-pressed="true">Equilibrada</button><button type="button" class="sem-pre" data-p="9000,0.55,6,3.8,150">Ambiciosa</button></div>
+        <div class="sem-ctl">
+          <div class="sem-ctl-top"><label for="sim-budget">Presupuesto mensual</label><output id="sim-budget-v" for="sim-budget" data-unit="€"></output></div>
+          <input type="range" id="sim-budget" name="budget" min="500" max="20000" step="100" value="3000" aria-describedby="sim-budget-h">
+          <small id="sim-budget-h">Lo que inviertes en Google Ads al mes.</small>
+        </div>
+        <div class="sem-ctl">
+          <div class="sem-ctl-top"><label for="sim-cpc">CPC medio</label><output id="sim-cpc-v" for="sim-cpc" data-unit="€"></output></div>
+          <input type="range" id="sim-cpc" name="cpc" min="0.1" max="5" step="0.05" value="0.8" aria-describedby="sim-cpc-h">
+          <small id="sim-cpc-h">Lo que pagas por cada clic.</small>
+        </div>
+        <div class="sem-ctl">
+          <div class="sem-ctl-top"><label for="sim-ctr">CTR</label><output id="sim-ctr-v" for="sim-ctr" data-unit="%"></output></div>
+          <input type="range" id="sim-ctr" name="ctr" min="0.5" max="15" step="0.1" value="4" aria-describedby="sim-ctr-h">
+          <small id="sim-ctr-h">De cada 100 impresiones, cuántas acaban en clic.</small>
+        </div>
+        <div class="sem-ctl">
+          <div class="sem-ctl-top"><label for="sim-cr">Tasa de conversión</label><output id="sim-cr-v" for="sim-cr" data-unit="%"></output></div>
+          <input type="range" id="sim-cr" name="cr" min="0.2" max="10" step="0.1" value="2.5" aria-describedby="sim-cr-h">
+          <small id="sim-cr-h">De cada 100 clics, cuántos compran.</small>
+        </div>
+        <div class="sem-ctl">
+          <div class="sem-ctl-top"><label for="sim-aov">Ticket medio</label><output id="sim-aov-v" for="sim-aov" data-unit="€"></output></div>
+          <input type="range" id="sim-aov" name="aov" min="10" max="500" step="5" value="120" aria-describedby="sim-aov-h">
+          <small id="sim-aov-h">Lo que deja cada venta.</small>
+        </div>
+      <p class="sem-live" aria-hidden="true"><span>ROAS <b id="sem-live-roas">0</b></span><span><b id="sem-live-conv">0</b> ventas</span></p>
+    </form>
+    <div class="sem-out" aria-label="Resultados de la campaña">
+      <div class="sem-kpis">
+        <div class="sem-kpi"><span>Clics</span><b id="sim-o-clicks">0</b></div>
+        <div class="sem-kpi"><span>Ventas</span><b id="sim-o-conv">0</b></div>
+        <div class="sem-kpi"><span>Ingresos</span><b id="sim-o-rev">0</b></div>
+        <div class="sem-kpi"><span>CPA</span><b id="sim-o-cpa">0</b></div>
+      </div>
+      <div class="sem-roas">
+        <div class="sem-roas-top"><span>ROAS</span><b id="sim-o-roas">0</b></div>
+        <div class="sem-meter" aria-hidden="true"><i id="sim-o-bar"></i><em style="left:10%">1x</em><em style="left:40%">4x</em></div>
+        <p class="sem-verdict" id="sim-o-verdict" aria-live="polite"></p>
+      </div>
+      <div class="sem-funnel" aria-label="Embudo de la campaña">
+        <div class="sem-step"><span>Impresiones</span><div class="sem-bar"><i id="sim-f-imp"></i></div><b id="sim-o-imp">0</b></div>
+        <div class="sem-step"><span>Clics</span><div class="sem-bar"><i id="sim-f-clk"></i></div><b id="sim-o-clk2">0</b></div>
+        <div class="sem-step"><span>Ventas</span><div class="sem-bar"><i id="sim-f-cnv"></i></div><b id="sim-o-cnv2">0</b></div>
+      </div>
+      <p class="sem-tip"><b>Dato de SEM:</b> en este modelo el presupuesto no cambia el ROAS, solo el volumen. La rentabilidad la mueven el CPC, la conversión y el ticket. En una subasta real, además, el CPC suele subir al escalar el presupuesto.</p>
+      <p class="sem-note">Modelo simplificado con valores de ejemplo, no son datos de un cliente.</p>
+    </div>
+  </div>
+</section>
+
+
 </main>
 
 <!-- ============ PREGUNTAS ============ -->
@@ -664,6 +727,6 @@
 </section>
 <button class="icon-btn to-top" id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261221ux" defer></script>
+<script src="assets/site.js?v=20261221vt" defer></script>
 </body>
 </html>
