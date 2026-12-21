@@ -36,7 +36,7 @@
 
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261221lista">
+<link rel="stylesheet" href="assets/site.css?v=20261221fix">
 <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('co-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#121210':'#F7F6EF';}catch(e){}})();</script>
 
 <script type="application/ld+json">
@@ -257,7 +257,8 @@
     <span class="eyebrow mb">La idea del equipo para redes</span>
     <h2 class="h2" id="h-concepto">Peter Parker <em>contra</em> Miles Morales.</h2>
     <p class="lead-dark">El concepto creativo enfrenta a los dos Spider-Man para que cada jugador elija bando, siempre dentro del propio juego, y usa la rivalidad entre comunidades de creadores para generar conversación y comunidad.</p>
-    <div class="vs mt reveal" aria-hidden="true"><div class="side a">Equipo Peter</div><b>VS</b><div class="side b">Equipo Miles</div></div>
+    <div class="vs mt reveal" data-vote role="group" aria-label="Elige tu bando"><button type="button" class="side a" data-k="a" aria-pressed="false">Equipo Peter</button><b aria-hidden="true">VS</b><button type="button" class="side b" data-k="b" aria-pressed="false">Equipo Miles</button></div>
+    <div class="vote-res" hidden><div class="vote-bar" aria-hidden="true"><i class="va"><span></span></i><i class="vb"><span></span></i></div><p class="vote-note" aria-live="polite" data-note="Simulación con votos de ejemplo: así mediríamos qué comunidad mueve más conversación."></p></div>
   </div>
 </section>
 
@@ -306,6 +307,6 @@
 </footer>
 <button class="icon-btn to-top" id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261221lista" defer></script>
+<script src="assets/site.js?v=20261221fix" defer></script>
 </body>
 </html>
