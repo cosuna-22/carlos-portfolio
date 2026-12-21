@@ -2226,3 +2226,49 @@ html[data-theme=dark] .serp .ad-top small,html[data-theme=dark] .serp .ad-desc,h
 }
 /* Cursor: etiquetas nuevas */
 .cur-ring.big.wide{width:84px;height:84px;margin:-42px 0 0 -42px}
+
+/* v9.1 · Simulador más grande en ordenador (y aún más en pantallas anchas) */
+@media (min-width:1100px){
+  .sem{border-radius:32px}
+  .sem-controls{padding:44px 44px 38px;gap:28px}
+  .sem-out{padding:44px;gap:28px}
+  .sem-pres-l{font-size:13px}
+  .sem-pre{min-height:48px;padding:0 22px;font-size:16px}
+  .sem-ctl label{font-size:19px}
+  .sem-ctl output{font-size:30px}
+  .sem-ctl small{font-size:15.5px;margin-top:6px}
+  .sem input[type=range]{height:34px}
+  .sem input[type=range]::-webkit-slider-runnable-track{height:12px}
+  .sem input[type=range]::-moz-range-track{height:12px}
+  .sem input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-10.5px}
+  .sem input[type=range]::-moz-range-thumb{width:26px;height:26px}
+  .sem-kpis{gap:14px}
+  .sem-kpi{padding:18px 20px 16px;border-radius:20px}
+  .sem-kpi span,.sem-roas-top span{font-size:13.5px}
+  .sem-kpi b{font-size:clamp(30px,2.6vw,42px);margin-top:8px}
+  .sem-roas{padding:24px 24px 20px;border-radius:22px}
+  .sem-roas-top b{font-size:clamp(64px,6vw,96px)}
+  .sem-meter{height:18px;margin:20px 0 26px}
+  .sem-meter em{font-size:13px}
+  .sem-verdict{font-size:18.5px}
+  .sem-funnel{gap:14px}
+  .sem-step{grid-template-columns:130px minmax(0,1fr) auto;font-size:16.5px}
+  .sem-step b{font-size:18px;min-width:90px}
+  .sem-bar{height:26px;border-radius:8px}
+  .sem-tip{font-size:16px;padding-top:20px}
+  .sem-note{font-size:13.5px}
+  #simulador .sec-head p{font-size:19px;max-width:560px}
+}
+@media (min-width:1600px){
+  .sem-controls{padding:52px 56px 46px}
+  .sem-out{padding:52px 56px}
+  .sem-ctl label{font-size:20px}
+  .sem-ctl output{font-size:34px}
+  .sem-verdict{font-size:20px}
+}
+/* Tableta: controles y resultados en dos columnas pero con más aire */
+@media (min-width:700px) and (max-width:980px){
+  .sem-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sem-kpi b{font-size:24px}
+}
+.sem-pres-l{flex-basis:100%;margin:0 0 2px}
