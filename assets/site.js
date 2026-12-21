@@ -866,12 +866,23 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
     var peek = a.querySelector('.pl-peek'), meta = a.querySelector('.pl-meta'), kpi = a.querySelector('.pl-kpi');
     a.addEventListener('mouseenter', function () { if (kpi) count(kpi); });
     a.addEventListener('focus', function () { if (kpi) count(kpi); });
-    a.addEventListener('mousemove', function (e) {
+    /* La portada vive en el hueco entre el nombre y el resultado: nunca los tapa */
+    var brand = a.querySelector('.pl-brand');
+    var place = function (cx) {
       if (window.innerWidth <= 640) return;
-      var r = a.getBoundingClientRect(), x = e.clientX - r.left - 150, maxX = r.width - 300 - (meta.offsetWidth || 0) - 110;
-      peek.style.setProperty('--x', Math.max(90, Math.min(maxX, x)) + 'px');
-      peek.style.setProperty('--r', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'deg');
-    });
+      var rg = document.createRange(); rg.selectNodeContents(brand);
+      var r = a.getBoundingClientRect(), b = rg.getBoundingClientRect(), m = meta.getBoundingClientRect();
+      var start = b.right - r.left + 28, end = m.left - r.left - 28, room = end - start;
+      var w = Math.max(0, Math.min(300, room));
+      a.classList.toggle('no-peek', w < 140);
+      peek.style.setProperty('--w', w + 'px');
+      var x = cx == null ? start + (room - w) / 2 : Math.max(start, Math.min(end - w, cx - r.left - w / 2));
+      peek.style.setProperty('--x', x + 'px');
+      peek.style.setProperty('--r', cx == null ? '-4deg' : ((((cx - r.left) / r.width) - .5) * 10).toFixed(1) + 'deg');
+    };
+    a.addEventListener('mouseenter', function (e) { place(e.clientX); });
+    a.addEventListener('mousemove', function (e) { place(e.clientX); });
+    a.addEventListener('focus', function () { place(null); });
   });
   var fs = Array.prototype.slice.call(box.querySelectorAll('.pl-f'));
   fs.forEach(function (b) {

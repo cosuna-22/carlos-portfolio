@@ -2407,3 +2407,8 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
 /* FAQ: columna izquierda fija con botón de contacto */
 .faq-grid .sec-head{position:sticky;top:110px;align-self:start}
 .faq-cta{margin-top:22px}
+/* v12.1 · La portada ocupa solo el hueco libre (ancho calculado por JS) */
+@media (min-width:641px){
+  .pl-peek{width:var(--w,300px)}
+  .pl-row a.no-peek .pl-peek{display:none}
+}
