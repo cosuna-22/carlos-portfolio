@@ -411,7 +411,7 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
   /* Paso de la home a un caso: la portada pulsada se convierte en la cabecera del caso */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href$=".html"]'); if (!a || reduce) return;
-    var cp = a.closest('.camp'); var src = (a.closest('.paper') && a.closest('.paper').querySelector('.paper-img')) || (a.closest('.card') && a.closest('.card').querySelector('.media')) || (cp && (cp.classList.contains('open') ? cp.querySelector('.camp-det-img') : cp.querySelector('.camp-img')));
+    var cp = a.closest('.camp'); var src = (a.closest('.paper') && a.closest('.paper').querySelector('.paper-img')) || (a.closest('.card') && a.closest('.card').querySelector('.media')) || (cp && (cp.classList.contains('open') ? cp.querySelector('.camp-det-img') : cp.querySelector('.camp-img'))) || (a.closest('.pl-row') && a.closest('.pl-row').querySelector('.pl-peek img'));
     if (!src) return;
     $$('[data-vt-cover]').forEach(function (n) { n.style.viewTransitionName = ''; n.removeAttribute('data-vt-cover'); });
     src.style.viewTransitionName = 'case-cover'; src.setAttribute('data-vt-cover', '');
@@ -548,7 +548,7 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
       if (t.closest('.camp-sw')) return t.closest('.camp').classList.contains('on') ? T('Pausar') : T('Lanzar');
       if (t.closest('.camp-more')) return t.closest('.camp').classList.contains('open') ? T('Cerrar') : T('Abrir');
       if (t.closest('.shot, .zoom')) return T('Ampliar');
-      if (t.closest('.camp-img, .camp-det-img, .camp-name a, .case-nav a, .sitelinks a, .nf-cases a')) return T('Ver caso');
+      if (t.closest('.camp-img, .camp-det-img, .camp-name a, .case-nav a, .sitelinks a, .nf-cases a, .pl-row a')) return T('Ver caso');
       if (t.closest('[data-copy]')) return T('Copiar');
       if (t.closest('.sem input[type=range]')) return T('Arrastra');
       if (t.closest('.media')) return T('Ver');
@@ -849,4 +849,36 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
     });
   });
   calc();
+})();
+
+/* ---- v12 · Proyectos en lista editorial: filtros, portada que sigue al cursor y KPI ---- */
+(function () {
+  'use strict';
+  var box = document.getElementById('casos'); if (!box) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (v, d) { return v.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }); };
+  var count = function (b) {
+    if (reduce || b.dataset.busy) return;
+    var v = +b.dataset.v, d = +b.dataset.dec, s = b.dataset.suf || '', pre = b.dataset.pre || '', t0 = performance.now(); b.dataset.busy = '1';
+    (function st(t) { var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); b.textContent = pre + fmt(v * e, d) + s; if (k < 1) requestAnimationFrame(st); else delete b.dataset.busy; })(t0);
+  };
+  Array.prototype.forEach.call(box.querySelectorAll('.pl-row a'), function (a) {
+    var peek = a.querySelector('.pl-peek'), meta = a.querySelector('.pl-meta'), kpi = a.querySelector('.pl-kpi');
+    a.addEventListener('mouseenter', function () { if (kpi) count(kpi); });
+    a.addEventListener('focus', function () { if (kpi) count(kpi); });
+    a.addEventListener('mousemove', function (e) {
+      if (window.innerWidth <= 640) return;
+      var r = a.getBoundingClientRect(), x = e.clientX - r.left - 150, maxX = r.width - 300 - (meta.offsetWidth || 0) - 110;
+      peek.style.setProperty('--x', Math.max(90, Math.min(maxX, x)) + 'px');
+      peek.style.setProperty('--r', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'deg');
+    });
+  });
+  var fs = Array.prototype.slice.call(box.querySelectorAll('.pl-f'));
+  fs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      fs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var f = b.dataset.f;
+      Array.prototype.forEach.call(box.querySelectorAll('.pl-row'), function (row) { row.classList.toggle('is-out', f !== 'all' && row.dataset.f.split(' ').indexOf(f) < 0); });
+    });
+  });
 })();
