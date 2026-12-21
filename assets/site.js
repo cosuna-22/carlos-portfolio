@@ -755,3 +755,35 @@ T.d = {"Cambiar a modo claro": "Switch to light mode", "Cambiar a modo oscuro": 
     if(e.key==='ArrowUp'){e.preventDefault();(items[idx-1]||items[items.length-1]).focus();}
   });
 })();
+
+/* ---- v8 · Auditoría UX: galería plegada, flotantes y timeline ---- */
+(function () {
+  'use strict';
+  var en = (document.documentElement.lang || 'es').slice(0, 2) === 'en';
+  /* Galería: muestra 6 diapositivas y un botón para ver el resto */
+  Array.prototype.forEach.call(document.querySelectorAll('.gallery[data-lightbox]'), function (g) {
+    var n = g.querySelectorAll('.shot').length; if (n <= 8) return;
+    g.classList.add('is-collapsed');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-ghost gallery-more';
+    b.textContent = en ? 'See all ' + n + ' slides' : 'Ver las ' + n + ' diapositivas';
+    b.addEventListener('click', function () { g.classList.remove('is-collapsed'); b.remove(); var f = g.querySelectorAll('.shot button')[6]; if (f) f.focus(); });
+    g.insertAdjacentElement('afterend', b);
+  });
+  /* Botones flotantes: se apartan al leer hacia abajo en móvil */
+  var fab = document.getElementById('esicFab'), top = document.querySelector('.to-top');
+  var mq = window.matchMedia('(max-width: 620px)'), lastY = window.scrollY, idle;
+  var hide = function (h) { [fab, top].forEach(function (el) { if (el) el.classList.toggle('is-hidden', h); }); };
+  /* Barra de progreso de la experiencia */
+  var fill = document.getElementById('tlFill');
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (fill) fill.classList.toggle('on', parseFloat(fill.style.height) > 4);
+    if (mq.matches && (fab || top)) {
+      var pop = document.getElementById('esicPop');
+      if (!(pop && !pop.hidden)) hide(y > lastY && y > 300);
+      clearTimeout(idle); idle = setTimeout(function () { hide(false); }, 900);
+    }
+    lastY = y;
+  }, { passive: true });
+})();
