@@ -2304,3 +2304,23 @@ html[data-theme=dark] .serp .ad-top small,html[data-theme=dark] .serp .ad-desc,h
   .sec-head p,.job .what,.faq-item p,.edu-item p,.camp-det .desc,.case-cta p,.serp-wrap .intro p{font-size:20px!important}
   .box p,.box li,.lbl,.big + p,.step p{font-size:19px!important}
 }
+
+/* v11.1 · Panel de campañas más legible en ordenador */
+@media (min-width:1100px){
+  .camp-name b{font-size:26px!important}
+  .camp-k{font-size:16px!important}
+  .camp-kpi b{font-size:27px!important}
+  .camp-kpi small{font-size:17px!important}
+  .camp-row .camp-st{font-size:14.5px!important}
+  .camp-more{font-size:17.5px!important}
+  .camp-title b{font-size:22px!important}
+  .cfilter{font-size:15px!important}
+  #campAll{font-size:15px!important}
+  .camp-row{padding-top:18px!important;padding-bottom:18px!important}
+  .camp-det .camp-det-kpi{font-size:18px!important}
+}
+@media (min-width:1600px){
+  .camp-name b{font-size:28px!important}
+  .camp-kpi b{font-size:30px!important}
+  .camp-kpi small{font-size:18px!important}
+}
