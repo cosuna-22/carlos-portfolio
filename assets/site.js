@@ -882,3 +882,22 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
     });
   });
 })();
+
+/* ---- v13 · PlayStation: votación simulada Peter vs Miles ---- */
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-vote]'); if (!box) return;
+  var res = box.nextElementSibling, va = res.querySelector('.va'), vb = res.querySelector('.vb'), note = res.querySelector('.vote-note');
+  var base = { a: 1243, b: 1186 };
+  Array.prototype.forEach.call(box.querySelectorAll('.side'), function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.dataset.k, v = { a: base.a + (k === 'a' ? 1 : 0), b: base.b + (k === 'b' ? 1 : 0) };
+      var pa = Math.round(v.a / (v.a + v.b) * 100), pb = 100 - pa;
+      Array.prototype.forEach.call(box.querySelectorAll('.side'), function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+      box.classList.add('voted'); res.hidden = false;
+      var u = __EN ? '%' : ' %'; va.firstChild.textContent = pa + u; vb.firstChild.textContent = pb + u;
+      requestAnimationFrame(function () { va.style.flexBasis = pa + '%'; vb.style.flexBasis = pb + '%'; });
+      note.textContent = note.dataset.note;
+    });
+  });
+})();

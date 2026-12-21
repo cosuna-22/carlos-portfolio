@@ -2377,3 +2377,33 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
 .pl-row a>span{position:relative;z-index:1}
 .pl-peek{z-index:0}
 @media (min-width:641px){.pl-row a:hover .pl-peek{opacity:.96}}
+
+/* ===================================================================
+   v13 · Arreglos rápidos de diseño
+   =================================================================== */
+/* PlayStation: el VS ahora es una votación simulada */
+.vs .side{cursor:pointer;font:inherit;font-family:var(--display);font-size:22px;transition:transform .2s,box-shadow .2s,opacity .3s}
+.vs .side:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--lime)}
+.vs .side[aria-pressed="true"]{outline:3px solid var(--lime);outline-offset:3px}
+.vs.voted .side[aria-pressed="false"]{opacity:.55}
+.vote-res{margin-top:18px}
+.vote-bar{display:flex;height:46px;border:2px solid #F7F6EF;border-radius:999px;overflow:hidden}
+.vote-bar i{display:flex;align-items:center;font-style:normal;font-family:var(--display);font-size:18px;padding:0 16px;transition:flex-basis .8s cubic-bezier(.2,.8,.2,1);flex:0 0 50%;white-space:nowrap}
+.vote-bar .va{background:#E2231A;color:#fff}
+.vote-bar .vb{background:#F7F6EF;color:#141413;justify-content:flex-end}
+.vote-note{margin:10px 0 0;font-size:15.5px;color:var(--inv-muted)!important}
+/* CIERZO: tramo de scroll más corto y salida visible */
+.scrub-track{height:200vh}
+@media (max-width:640px){.scrub-track{height:170vh}}
+.sc-count b{font-size:1.6em}
+.sc-skip{display:inline-flex;margin-top:14px;font-weight:700;font-size:15px;color:#141413;text-decoration:underline;text-underline-offset:4px}
+/* Pie: «hola.» entera, que asome por la derecha y no por abajo */
+.big-word{bottom:66px!important;font-size:clamp(96px,14vw,220px)!important;right:-1%!important}
+@media (max-width:760px){.big-word{bottom:96px!important}}
+/* Carta: texto y firma más grandes */
+.letter p{font-size:18.5px}
+.letter .sign span{font-size:2.2em!important;line-height:1.1!important}
+@media (min-width:1100px){.letter p{font-size:19.5px}}
+/* FAQ: columna izquierda fija con botón de contacto */
+.faq-grid .sec-head{position:sticky;top:110px;align-self:start}
+.faq-cta{margin-top:22px}
