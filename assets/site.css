@@ -2412,3 +2412,66 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
   .pl-peek{width:var(--w,300px)}
   .pl-row a.no-peek .pl-peek{display:none}
 }
+
+/* ===================================================================
+   v14 · Cómo trabajo: fases interactivas con embudo y ejemplo real
+   =================================================================== */
+.mt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:28px;align-items:stretch}
+.mt-tabs{display:flex;flex-direction:column;gap:10px}
+.mt-tab{position:relative;display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:18px 22px;border:2.5px solid #141413;border-radius:20px;background:transparent;color:#141413;cursor:pointer;overflow:hidden;font:inherit;transition:background .25s,color .25s,transform .25s}
+.mt-tab:hover{transform:translateX(4px)}
+.mt-n{font:700 15px var(--body);letter-spacing:.08em;flex:0 0 auto}
+.mt-t{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.02em}
+.mt-tab[aria-selected="true"]{background:#141413;color:var(--lime);box-shadow:6px 6px 0 rgba(20,20,19,.25)}
+.mt-bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%}
+.mt-tab[aria-selected="true"] .mt-bar{animation:mtBar var(--mt-dur,6s) linear forwards}
+.mt.paused .mt-bar{animation:none!important;transform:scaleX(0)}
+@keyframes mtBar{to{transform:scaleX(1)}}
+.mt-panel{display:grid;grid-template-columns:minmax(150px,.42fr) minmax(0,1fr);gap:28px;background:#FFFDF6;color:#141413;border:2.5px solid #141413;border-radius:28px;padding:30px;box-shadow:8px 8px 0 #141413;outline:none}
+.mt-panel:focus-visible{outline:3px solid #141413;outline-offset:4px}
+.mt-funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.mt-funnel li{width:var(--fw);height:58px;display:grid;place-items:center;background:#EDECE4;border:2px solid #141413;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);transition:background .35s,color .35s,transform .35s}
+.mt-funnel li span{font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:0 8px;text-align:center}
+.mt-funnel li.on{background:#141413;color:var(--lime);transform:scale(1.06)}
+.mt-funnel li.done{background:var(--lime)}
+.mt-k{margin:0;font:700 14px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#3A3A36}
+.mt-q{margin:8px 0 20px;font-family:var(--display);font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.02em}
+.mt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mt-cols h3{margin:0 0 8px;font:700 13.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#3A3A36}
+.mt-cols h3:not(:first-child){margin-top:16px}
+.mt-do{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mt-do li{position:relative;padding-left:26px;font-size:17px;line-height:1.45}
+.mt-do li::before{content:"✳";position:absolute;left:0;top:0;font-size:15px}
+.mt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mt-chips span{font:700 14px var(--body);border:1.5px solid #141413;border-radius:999px;padding:5px 12px;background:#fff}
+.mt-kpi span{background:var(--lime)}
+.mt-ex{display:grid;gap:4px;margin-top:22px;padding:18px 20px;border-radius:18px;background:#141413;color:#F7F6EF!important;text-decoration:none!important;transition:transform .25s,box-shadow .25s}
+.mt-ex:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 rgba(20,20,19,.3)}
+.mt-exl{font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.mt-ext{font-size:17px;line-height:1.45}
+.mt-go{font-weight:700;color:var(--lime);margin-top:4px}
+.mt-body.swap{animation:mtIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mtIn{from{opacity:0;transform:translateY(10px)}}
+@media (min-width:1100px){.mt-do li,.mt-ext{font-size:18px}}
+@media (max-width:980px){
+  .mt{grid-template-columns:1fr}
+  .mt-tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .mt-tab{flex:0 0 auto;width:auto;scroll-snap-align:start;padding:14px 18px}
+  .mt-tab:hover{transform:none}
+}
+@media (max-width:640px){
+  .mt-panel{grid-template-columns:1fr;padding:22px 18px;border-radius:22px;box-shadow:5px 5px 0 #141413}
+  .mt-funnel{flex-direction:row;gap:4px}.mt-funnel li{width:25%;height:40px;clip-path:none;border-radius:8px}.mt-funnel li span{font-size:10.5px}
+  .mt-cols{grid-template-columns:1fr}
+  .mt-t{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.mt-bar{display:none}.mt-body.swap{animation:none}}
+.mt-funnel li{cursor:pointer}
+/* La banda lima fuerza el texto a negro: se corrige en los elementos oscuros del método */
+.method-band .mt-tab[aria-selected="true"],.method-band .mt-tab[aria-selected="true"] *{color:var(--lime)!important}
+.method-band .mt-funnel li.on span{color:var(--lime)!important}
+.method-band .mt-ex,.method-band .mt-ex .mt-ext{color:#F7F6EF!important;text-decoration:none!important}
+.method-band .mt-ex .mt-exl,.method-band .mt-ex .mt-exl b,.method-band .mt-ex .mt-go{color:var(--lime)!important}
+@media (max-width:640px){.mt-funnel{display:none}}
+.method-band .mt-ex{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;align-items:start!important}
+.method-band .mt-ex{padding:18px 20px!important;gap:6px!important}
