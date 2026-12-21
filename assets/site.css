@@ -2272,3 +2272,35 @@ html[data-theme=dark] .serp .ad-top small,html[data-theme=dark] .serp .ad-desc,h
   .sem-kpi b{font-size:24px}
 }
 .sem-pres-l{flex-basis:100%;margin:0 0 2px}
+
+/* ===================================================================
+   v11 · Escala tipográfica de escritorio: texto más grande y legible
+   (solo ≥1100 px; móvil y tableta no cambian)
+   =================================================================== */
+@media (min-width:1100px){
+  /* Texto corrido */
+  .sec-head p,.job .what,.job .title,.faq-item p,.faq p,.edu-item p,.camp-det .desc,.case-cta p,.story p,.nf-main p{font-size:19px!important;line-height:1.6!important}
+  .serp-wrap .intro p{font-size:19px!important;line-height:1.6!important}
+  .box p,.box li,.lbl,.big + p,.step p,.note,p.note,.role,.camp-det-kpi,#toolkit p.s{font-size:18px!important;line-height:1.55!important}
+  .stat p{font-size:17.5px!important}
+  .hero .lead{font-size:21px!important}
+  .rotator{font-size:23px!important}
+  .case-hero .lead{font-size:22px!important}
+  .ficha dd{font-size:18.5px!important}
+  /* Etiquetas y textos de apoyo */
+  .eyebrow{font-size:15px!important}
+  .tagk{font-size:14.5px!important}
+  .tag,.pill,.skills span,.camp-k,.tk-group h3,.use{font-size:15px!important}
+  .ficha dt,p.k{font-size:14.5px!important}
+  .camp-kpi small{font-size:15.5px!important}
+  .gallery figcaption{font-size:16px!important}
+  .src,p.src,.scroll-hint,.case-note,p.ex,.method-band a{font-size:15.5px!important}
+  .status,.camp-count,.c-meta{font-size:16px!important}
+  .sec-head p{max-width:540px!important}
+  footer,footer a,footer span,.site-foot a,.site-foot span{font-size:16.5px!important}
+  .case-nav small{font-size:15px!important}
+}
+@media (min-width:1600px){
+  .sec-head p,.job .what,.faq-item p,.edu-item p,.camp-det .desc,.case-cta p,.serp-wrap .intro p{font-size:20px!important}
+  .box p,.box li,.lbl,.big + p,.step p{font-size:19px!important}
+}
