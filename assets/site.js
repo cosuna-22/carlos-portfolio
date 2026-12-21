@@ -912,3 +912,50 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
     });
   });
 })();
+
+/* ---- v14 · Cómo trabajo: pestañas que avanzan solas hasta que el usuario elige ---- */
+(function () {
+  'use strict';
+  var box = document.getElementById('metodo-x'); if (!box) return;
+  var data; try { data = JSON.parse(document.getElementById('mt-data').textContent); } catch (e) { return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tabs = Array.prototype.slice.call(box.querySelectorAll('.mt-tab')), panel = box.querySelector('.mt-panel'), body = box.querySelector('.mt-body');
+  var steps = Array.prototype.slice.call(box.querySelectorAll('.mt-funnel li'));
+  var q = function (s) { return panel.querySelector(s); };
+  var chips = function (arr) { return arr.map(function (x) { var s = document.createElement('span'); s.textContent = x; return s; }); };
+  var cur = 0, auto = !reduce, timer = 0, DUR = 6000;
+  var fill = function (el, nodes) { el.textContent = ''; nodes.forEach(function (n) { el.appendChild(n); }); };
+  var show = function (i, focus) {
+    cur = i; var d = data[i];
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); });
+    q('.mt-pn').textContent = d.n; q('.mt-pt').textContent = d.t; q('.mt-q').textContent = d.q;
+    fill(q('.mt-do'), d.do.map(function (x) { var li = document.createElement('li'); li.textContent = x; return li; }));
+    fill(q('.mt-deliv'), chips(d.deliv)); fill(q('.mt-kpi'), chips(d.kpi));
+    var ex = q('.mt-ex'); ex.href = d.case + '.html'; q('.mt-cn').textContent = d.cname; q('.mt-ext').textContent = d.cex;
+    body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    /* reinicia la barra de la pestaña */
+    var bar = tabs[i].querySelector('.mt-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    schedule();
+  };
+  var schedule = function () { clearTimeout(timer); if (auto && inView) timer = setTimeout(function () { show((cur + 1) % data.length); }, DUR); };
+  var stop = function () { auto = false; clearTimeout(timer); box.classList.add('paused'); };
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { stop(); show(k); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (n) { e.preventDefault(); stop(); show((k + n + data.length) % data.length, true); }
+    });
+  });
+  steps.forEach(function (s, k) { s.addEventListener('click', function () { stop(); show(k); }); });
+  box.addEventListener('mouseenter', function () { clearTimeout(timer); });
+  box.addEventListener('mouseleave', schedule);
+  var inView = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) schedule(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(box);
+  }
+  if (reduce) box.classList.add('paused');
+  show(0);
+})();

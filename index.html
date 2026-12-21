@@ -36,7 +36,7 @@
 
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261221peek">
+<link rel="stylesheet" href="assets/site.css?v=20261221metodo">
 <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('co-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#121210':'#F7F6EF';}catch(e){}})();</script>
 <link rel="preload" as="image" type="image/webp" imagesrcset="img/carlos-osuna-480.webp 480w, img/carlos-osuna-640.webp 640w, img/carlos-osuna-960.webp 960w, img/carlos-osuna.webp 1290w" imagesizes="(max-width: 900px) calc(100vw - 48px), 600px" fetchpriority="high">
 <script type="application/ld+json">
@@ -382,11 +382,24 @@
   <div class="wrap block">
     <div class="sec-head reveal">
       <h2 class="display" id="h-met">Cómo <span class="hl-ink">trabajo</span></h2>
-      <p>El mismo embudo en cada proyecto: primero entender, después decidir, activar y al final medir.</p>
+      <p>El mismo embudo en cada proyecto: primero entender, después decidir, activar y al final medir. Pulsa una fase para ver qué hago en ella y dónde lo apliqué.</p>
     </div>
-    <div class="mfunnel" id="funnel">
-      <div class="mfunnel-track" aria-hidden="true"><span class="mfunnel-fill"></span></div>
-      <ol class="process"><li class="step"><span class="sn">01</span><h3>Investigar</h3><p>Datos de mercado, buyer persona e insights antes de abrir ninguna herramienta.</p><p class="ex">Lo verás en: <a href="#camp-moeve">Moeve</a> · <a href="#camp-cierzo">CIERZO</a></p></li><li class="step"><span class="sn">02</span><h3>Estrategia</h3><p>Propuesta de valor, objetivos y el papel de cada canal dentro del funnel.</p><p class="ex">Lo verás en: <a href="#camp-kfc">KFC</a></p></li><li class="step"><span class="sn">03</span><h3>Activar</h3><p>Plan de medios, paid, contenido y activaciones con un presupuesto definido.</p><p class="ex">Lo verás en: <a href="#camp-playstation">PlayStation</a> · <a href="#experiencia">Podoactiva</a></p></li><li class="step"><span class="sn">04</span><h3>Medir</h3><p>KPIs desde el primer día para saber qué funciona y optimizar con datos.</p><p class="ex">Lo verás en: <a href="#camp-foreo">FOREO</a> · <a href="#camp-kfc">KFC</a></p></li></ol>
+    <div class="mt reveal" id="metodo-x">
+      <div class="mt-tabs" role="tablist" aria-label="Fases del método"><button type="button" class="mt-tab" role="tab" id="mt-tab-0" aria-controls="mt-panel" aria-selected="true" tabindex="0" data-i="0"><span class="mt-n">01</span><span class="mt-t">Investigar</span><i class="mt-bar" aria-hidden="true"></i></button><button type="button" class="mt-tab" role="tab" id="mt-tab-1" aria-controls="mt-panel" aria-selected="false" tabindex="-1" data-i="1"><span class="mt-n">02</span><span class="mt-t">Estrategia</span><i class="mt-bar" aria-hidden="true"></i></button><button type="button" class="mt-tab" role="tab" id="mt-tab-2" aria-controls="mt-panel" aria-selected="false" tabindex="-1" data-i="2"><span class="mt-n">03</span><span class="mt-t">Activar</span><i class="mt-bar" aria-hidden="true"></i></button><button type="button" class="mt-tab" role="tab" id="mt-tab-3" aria-controls="mt-panel" aria-selected="false" tabindex="-1" data-i="3"><span class="mt-n">04</span><span class="mt-t">Medir</span><i class="mt-bar" aria-hidden="true"></i></button></div>
+      <div class="mt-panel" id="mt-panel" role="tabpanel" aria-labelledby="mt-tab-0" tabindex="0">
+        <ol class="mt-funnel" aria-hidden="true"><li data-i="0" style="--fw:100%"><span>Investigar</span></li><li data-i="1" style="--fw:80%"><span>Estrategia</span></li><li data-i="2" style="--fw:60%"><span>Activar</span></li><li data-i="3" style="--fw:40%"><span>Medir</span></li></ol>
+        <div class="mt-body">
+          <p class="mt-k">Fase <b class="mt-pn">01</b> · <span class="mt-pt">Investigar</span></p>
+          <p class="mt-q">¿Qué pasa en el mercado y quién es el cliente?</p>
+          <div class="mt-cols">
+            <div><h3>Qué hago</h3><ul class="mt-do"><li>Análisis de mercado y de la competencia</li><li>Buyer persona e insights</li><li>Research cualitativo: focus group y social listening</li></ul></div>
+            <div><h3>Entregables</h3><p class="mt-chips mt-deliv"><span>Benchmark</span><span>Buyer persona</span><span>Customer journey</span></p>
+                 <h3>KPI que miro</h3><p class="mt-chips mt-kpi"><span>Volumen de búsqueda</span><span>Share of voice</span><span>Notoriedad</span></p></div>
+          </div>
+          <a class="mt-ex" href="moeve.html"><span class="mt-exl">Dónde lo verás · <b class="mt-cn">Moeve</b></span><span class="mt-ext">Benchmark frente a Endesa, Repsol Move y Tesla, y un buyer persona de 50 años al que le frena cargar y pagar.</span><span class="mt-go">Ver el caso →</span></a>
+        </div>
+      </div>
+      <script type="application/json" id="mt-data">[{"n": "01", "t": "Investigar", "q": "¿Qué pasa en el mercado y quién es el cliente?", "do": ["Análisis de mercado y de la competencia", "Buyer persona e insights", "Research cualitativo: focus group y social listening"], "deliv": ["Benchmark", "Buyer persona", "Customer journey"], "kpi": ["Volumen de búsqueda", "Share of voice", "Notoriedad"], "case": "moeve", "cname": "Moeve", "cex": "Benchmark frente a Endesa, Repsol Move y Tesla, y un buyer persona de 50 años al que le frena cargar y pagar."}, {"n": "02", "t": "Estrategia", "q": "¿Qué papel juega cada canal y cuánto invertimos?", "do": ["Propuesta de valor y posicionamiento", "Objetivos y KPIs por fase del funnel", "Papel de cada canal y reparto del presupuesto"], "deliv": ["Plan de marketing", "Mapa de canales", "Presupuesto"], "kpi": ["Objetivos SMART", "Cuota de canal propio", "Coste por canal"], "case": "kfc", "cname": "KFC", "cex": "Los agregadores captan y KFC.es retiene: 4 M€ repartidos, con el 60,75 % en canal propio."}, {"n": "03", "t": "Activar", "q": "¿Dónde aparecemos y con qué mensaje?", "do": ["Plan de medios: search, display, programática y social", "Creatividades y mensajes por fase", "Landings y activaciones de marca"], "deliv": ["Plan de medios", "Creatividades", "Calendario"], "kpi": ["CTR", "CPC", "Alcance"], "case": "playstation", "cname": "PlayStation", "cex": "Lanzamiento de Spider-Man 2 con el 70 % del plan en digital. Mi bloque: Display y compra programática."}, {"n": "04", "t": "Medir", "q": "¿Qué funciona y dónde ponemos el siguiente euro?", "do": ["Dashboard de KPIs desde el primer día", "Atribución y escenarios de inversión", "Optimización y siguientes pasos"], "deliv": ["Dashboard", "Escenarios de ROAS", "Informe"], "kpi": ["CPA", "ROAS", "Conversión"], "case": "foreo", "cname": "FOREO", "cex": "Con atribución data-driven, el ROAS global previsto del plan es 5,44x; con last-click el SEO parecía no rentar."}]</script>
     </div>
   </div>
 </section>
@@ -634,6 +647,6 @@
 </section>
 <button class="icon-btn to-top" id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261221peek" defer></script>
+<script src="assets/site.js?v=20261221metodo" defer></script>
 </body>
 </html>
