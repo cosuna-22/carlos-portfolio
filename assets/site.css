@@ -2475,3 +2475,74 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
 @media (max-width:640px){.mt-funnel{display:none}}
 .method-band .mt-ex{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;align-items:start!important}
 .method-band .mt-ex{padding:18px 20px!important;gap:6px!important}
+
+/* ===================================================================
+   v15 · Cómo trabajo: embudo fijo + fases que pasan con el scroll
+   =================================================================== */
+.mx-flow{margin:-8px 0 34px;font-family:var(--display);font-size:clamp(20px,2.2vw,30px);letter-spacing:-.01em;color:#141413}
+.mx{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr);gap:clamp(28px,4vw,64px);align-items:start}
+.mx-prog{display:none}
+.mx-aside{position:sticky;top:120px}
+.mx-funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mx-funnel li{width:100%;display:flex;justify-content:center}
+.mx-funnel a{width:var(--fw);min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#FFFDF6;color:#141413!important;text-decoration:none!important;border:2.5px solid #141413;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);transition:background .35s,color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mx-funnel a b{font:700 13px var(--body);letter-spacing:.1em}
+.mx-funnel a span{font-family:var(--display);font-size:clamp(16px,1.6vw,24px);line-height:1}
+.mx-funnel a:hover{transform:scale(1.03)}
+.mx-funnel a.done{background:#141413;color:#D4F23A!important;opacity:.72}
+.method-band .mx-funnel a.on,.method-band .mx-funnel a.on *{background:#141413;color:var(--lime)!important}
+.method-band .mx-funnel a.done *{color:var(--lime)!important}
+.mx-funnel a.on{transform:scale(1.07)}
+.mx-steps{display:grid;gap:28px}
+.mx-step{position:relative;background:#FFFDF6;color:#141413;border:2.5px solid #141413;border-radius:30px;padding:clamp(26px,3vw,44px);box-shadow:8px 8px 0 #141413;min-height:62vh;scroll-margin-top:110px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.mx-step:not(.on){opacity:.55;transform:scale(.97)}
+.mx-num{position:absolute;right:22px;top:-18px;margin:0;font-family:var(--display);font-size:clamp(110px,13vw,200px);line-height:1;color:transparent;-webkit-text-stroke:2px #141413;opacity:.18;pointer-events:none}
+.mx-k{margin:0;font:700 14px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#3A3A36!important}
+.mx-t{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:.95;letter-spacing:-.03em}
+.mx-q{margin:14px 0 26px;font-family:var(--display);font-size:clamp(22px,2.2vw,32px);line-height:1.12;letter-spacing:-.015em;max-width:640px}
+.mx-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.mx-cols h4{margin:0 0 10px;font:700 13.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#3A3A36}
+.mx-cols h4:not(:first-child){margin-top:18px}
+.mx-do{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.mx-do li{position:relative;padding-left:28px;font-size:18px;line-height:1.45;color:#141413!important}
+.mx-do li::before{content:"✳";position:absolute;left:0;top:1px}
+.mx-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.mx-chips span{font:700 14.5px var(--body);border:1.5px solid #141413;border-radius:999px;padding:6px 13px;background:#fff;color:#141413!important}
+.mx-kpi span{background:var(--lime)}
+.mx-case{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;margin-top:28px;padding:16px;border-radius:22px;background:#141413;text-decoration:none!important;transition:transform .3s,box-shadow .3s}
+.mx-case:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 rgba(20,20,19,.3)}
+.mx-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid #F7F6EF}
+.mx-ci{display:grid;gap:3px}
+.method-band .mx-case .mx-cl,.method-band .mx-case .mx-cl b,.method-band .mx-case .mx-go,.method-band .mx-case .mx-big{color:var(--lime)!important}
+.method-band .mx-case .mx-ct,.method-band .mx-case .mx-bl{color:#F7F6EF!important}
+.mx-cl{font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.mx-big{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.02em;margin-top:4px}
+.mx-bl{font-size:15px;opacity:.85}
+.mx-ct{font-size:16.5px;line-height:1.45;margin-top:6px}
+.mx-go{font-weight:700;margin-top:6px}
+@media (min-width:1100px){.mx-ct{font-size:17.5px}}
+@media (max-width:980px){
+  .mx{grid-template-columns:1fr}
+  .mx-aside{display:none}
+  .mx-prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:sticky;top:72px;z-index:5;padding:10px 0;background:var(--lime)}
+  .mx-prog a{display:grid;gap:5px;text-decoration:none!important;color:#141413!important;font:700 12.5px var(--body)}
+  .mx-prog i{display:block;height:7px;border-radius:4px;background:rgba(20,20,19,.2)}
+  .mx-prog a.done i,.mx-prog a.on i{background:#141413}
+  .mx-prog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mx-step{min-height:0}
+  .mx-step:not(.on){opacity:1;transform:none}
+}
+@media (max-width:640px){
+  .mx-step{border-radius:22px;box-shadow:5px 5px 0 #141413;padding:24px 20px}
+  .mx-cols{grid-template-columns:1fr;gap:4px}
+  .mx-case{grid-template-columns:1fr;gap:12px}
+  .mx-num{font-size:96px;top:-8px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.mx-step,.mx-funnel a{transition:none}.mx-step:not(.on){opacity:1;transform:none}}
+.method-band .mx-num{color:transparent!important;opacity:.16!important;-webkit-text-stroke:2px #141413;z-index:0}
+.mx-step>*:not(.mx-num){position:relative;z-index:1}
+.mx-t{padding-right:clamp(0px,12vw,190px)}
+.mx-prog i{width:100%!important}
+@media (max-width:640px){.mx-t{padding-right:0}.method-band .mx-num{opacity:.1!important}}
+.mx-prog a{width:100%!important;min-width:0}
+@media (max-width:640px){.mx-cols>div+div{margin-top:18px}.mx-prog span{font-size:12px}}

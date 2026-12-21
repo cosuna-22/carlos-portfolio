@@ -959,3 +959,25 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
   if (reduce) box.classList.add('paused');
   show(0);
 })();
+
+/* ---- v15 · Cómo trabajo: la fase visible marca el embudo ---- */
+(function () {
+  'use strict';
+  var box = document.getElementById('metodo-v2'); if (!box) return;
+  var steps = Array.prototype.slice.call(box.querySelectorAll('.mx-step'));
+  var marks = Array.prototype.slice.call(box.querySelectorAll('.mx-funnel a, .mx-prog a'));
+  var set = function (i) {
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    marks.forEach(function (m) { var k = +m.dataset.i; m.classList.toggle('on', k === i); m.classList.toggle('done', k < i); if (k === i) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current'); });
+  };
+  set(0);
+  if ('IntersectionObserver' in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { vis[e.target.dataset.i] = e.intersectionRatio; });
+      var best = -1, bi = 0; Object.keys(vis).forEach(function (k) { if (vis[k] > best) { best = vis[k]; bi = +k; } });
+      if (best > 0) set(bi);
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: [0, .25, .5, .75, 1] });
+    steps.forEach(function (s) { io.observe(s); });
+  } else { steps.forEach(function (s) { s.classList.add('on'); }); }
+})();
