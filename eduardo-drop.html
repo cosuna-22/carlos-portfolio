@@ -716,6 +716,13 @@ main:focus{outline:none}
     if (open) { if (dot) dot.remove(); dot = null; close.focus(); }
   }
   btn.addEventListener('click', function () { set(pop.hidden); });
+  /* Al entrar, el aviso se abre solo (una vez por visita), salvo si la tienda va incrustada en el caso KFC */
+  var seenK = 'esic-aviso:' + location.pathname, seen = false; try { seen = sessionStorage.getItem(seenK) === '1'; } catch (e) {}
+  if (!seen && !document.documentElement.classList.contains('is-embedded')) setTimeout(function () {
+    if (!pop.hidden) return;
+    pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (tip) tip.hidden = true;
+    try { sessionStorage.setItem(seenK, '1'); } catch (e) {}
+  }, 1100);
   if (tip) tip.addEventListener('click', function () { set(true); });
   close.addEventListener('click', function () { set(false); btn.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });

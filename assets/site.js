@@ -262,14 +262,14 @@ T.d = {"Ampliar": "Zoom", "Ver caso": "View case", "Copiar": "Copy", "Arrastra":
   btn.addEventListener('click', function () { set(pop.hidden); });
   /* Al entrar en cada caso, el aviso se abre solo unos segundos (una vez por visita) */
   var seen = false; try { seen = sessionStorage.getItem(seenKey) === '1'; } catch (e) {}
-  if (false) { /* aviso ESIC: solo al pulsar, no tapa el caso */
+  if (!seen) {
     setTimeout(function () {
       if (!pop.hidden) return;
       set(true, true);
       var hold = false;
       fab.addEventListener('pointerenter', function () { hold = true; });
       fab.addEventListener('focusin', function () { hold = true; });
-      setTimeout(function () { if (!hold && !pop.hidden) set(false); }, 6500);
+      setTimeout(function () { if (!hold && !pop.hidden) set(false); }, 12000);
     }, 1100);
   }
 
