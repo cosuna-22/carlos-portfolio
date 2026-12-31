@@ -2549,3 +2549,19 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
 
 /* Aviso académico en móvil: ancho legible, anclado al botón */
 @media (max-width:620px){.esic-pop{left:auto!important;right:0!important;width:min(340px,calc(100vw - 28px))!important}}
+
+/* Pantalla de Unique Connect (concepto del equipo) dibujada en CSS */
+.sc-uc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,26px);aspect-ratio:16/9;padding:6%;background:radial-gradient(circle at 50% 20%,#1b2736,#070a0f 70%);color:#F0EFE8;text-align:center}
+.sc-uc small{font-size:clamp(11px,1.5vw,16px);letter-spacing:.14em;text-transform:uppercase;color:#D4F23A;font-weight:700}
+.sc-uc strong{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;font-size:clamp(20px,4vw,44px);line-height:1.1}
+.sc-uc span{display:flex;gap:clamp(6px,1.2vw,14px);flex-wrap:wrap;justify-content:center}
+.sc-uc i{font-style:normal;font-weight:600;font-size:clamp(12px,1.6vw,17px);border:1.5px solid #5b6470;border-radius:12px;padding:.6em 1.2em}
+.sc-uc i.on{background:#D4F23A;border-color:#D4F23A;color:#141413}
+/* Petición de la presentación completa */
+.slide-req{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:32px;padding-top:26px;border-top:1.5px solid currentColor}
+.slide-req p{margin:0;max-width:640px}
+/* Cómo trabajo en móvil: la regla general de enlaces de #metodo no debe afectar a tarjetas ni a la barra de fases */
+@media (max-width:640px){#metodo a.mx-case{display:grid;padding:16px;grid-template-columns:minmax(0,1fr);align-items:start}#metodo .mx-prog a{display:grid;align-content:center;justify-items:stretch}}
+/* Barras de reparto en móvil: solo se rotula el tramo principal; el resto está en la leyenda */
+@media (max-width:900px){.splitbar>div{padding:0 7px;font-size:13px}}
+@media (max-width:620px){.splitbar>div{padding:0 8px;font-size:12px}.splitbar>div:not(:first-child){font-size:0;padding:0}}
