@@ -2565,3 +2565,6 @@ html[data-theme="dark"] .pl-row a:hover .pl-brand,html[data-theme="dark"] .pl-ro
 /* Barras de reparto en móvil: solo se rotula el tramo principal; el resto está en la leyenda */
 @media (max-width:900px){.splitbar>div{padding:0 7px;font-size:13px}}
 @media (max-width:620px){.splitbar>div{padding:0 8px;font-size:12px}.splitbar>div:not(:first-child){font-size:0;padding:0}}
+/* Menú en pantallas medianas: siempre en una línea */
+@media (min-width:861px){header .nav-links a,header .nav-links button,header .nav a,header .nav button{white-space:nowrap}}
+@media (min-width:901px) and (max-width:1199px){header.site .nav{gap:10px}header.site .nav-links{gap:2px!important}header.site .nav-links a.lnk{display:inline-flex;align-items:center;min-height:42px;padding-inline:10px!important;font-size:14.5px!important}header.site .contact-menu-btn,header.site .nav-links .btn{white-space:nowrap!important;padding-inline:16px!important;font-size:14.5px!important}header.site .nav-tools{gap:6px}}
